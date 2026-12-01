@@ -16,6 +16,8 @@ Version modificada por MyTale (mytale.es). Cambios respecto del original 0.6.4:
   caja podia recuperar el animal. El personal con cozyranch.admin.manageany la abre sin quedarse el animal.
 - Bostas. Los animales solo las dejan alrededor de su casa y nunca mientras siguen a su dueño. Antes podian dejarlas
   en terrenos ajenos o en el spawn, fuera del limite de bostas por casa.
+- Un animal del rancho que muere y vuelve (todos los que tienen dueño) ya no suelta botin. Con AllowRaiding activado,
+  matar los animales de otro cada DeathRespawnCooldownMinutes daba botin sin fin.
 - BehaviourPlanner (juegos y paseos de los animales, solo visual) no se ejecuta en un mundo sin jugadores.
 - Menos lineas en el log. Los avisos de amanecer y anochecer de cada casa, los reintentos de salida de cada animal y
   la linea de cada recogida (con el nombre del jugador) solo salen con DebugLogging activado.

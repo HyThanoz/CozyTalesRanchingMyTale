@@ -9,6 +9,7 @@ import com.hypixel.hytale.component.ComponentType;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.component.query.Query;
+import com.hypixel.hytale.server.core.asset.type.gameplay.DeathConfig;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
@@ -88,6 +89,10 @@ final class AnimalDeathSystem extends DeathSystems.OnDeathSystem {
             AnimalEntitySystem.debug("Unowned ranch animal " + animalId + " killed by a player; record removed");
         } else {
             long now = System.currentTimeMillis();
+            // MyTale: an animal that comes back drops nothing. With AllowRaiding on, killing someone's animals every
+            // DeathRespawnCooldownMinutes was an endless source of drops. The engine's NPC death drop only runs for
+            // ItemsLossMode.ALL.
+            death.setItemsLossMode(DeathConfig.ItemsLossMode.NONE);
             r.state = AnimalRecord.State.MISSING;
             r.deathCooldownUntilMs = now + TimeUnit.MINUTES.toMillis(RanchConfig.get().deathRespawnCooldownMinutes());
             AnimalPresence.markMissing(animalId, now);
