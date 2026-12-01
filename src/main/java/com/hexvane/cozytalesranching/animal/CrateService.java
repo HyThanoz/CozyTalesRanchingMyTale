@@ -119,18 +119,44 @@ final class CrateService {
             player.sendMessage(Message.translation("cozyranch_animal.crate.stale"));
             return;
         }
-        // MyTale: only the owner (or staff with manageany) opens it. Opening never changed the owner, so a sold crate
-        // left the seller able to take the animal back.
-        if (r.ownerId != null && !r.ownerId.equals(player.getUuid()) && !RanchPermissions.has(player.getUuid(), RanchPermissions.ADMIN_MANAGE_ANY)) {
-            player.sendMessage(Message.translation("cozyranch_animal.crate.not_yours"));
-            return;
+        // MyTale: whoever opens the crate becomes the owner, as with /ranch accept (TRANSFER permission and the
+        // MaxAnimalsPerPlayer limit apply). Opening never changed the owner, so a traded crate could be taken back by
+        // the seller. Staff with manageany open it without taking it over.
+        UUID opener = player.getUuid();
+        UUID previous = r.ownerId;
+        boolean takeOver = previous != null && !previous.equals(opener) && !RanchPermissions.has(opener, RanchPermissions.ADMIN_MANAGE_ANY);
+        if (takeOver) {
+            if (!RanchPermissions.has(opener, RanchPermissions.TRANSFER)) {
+                player.sendMessage(Message.translation("cozyranch_rehome.accept.no_permission"));
+                return;
+            }
+            if (registry.store().ownedBy(opener).size() >= com.hexvane.cozytalesranching.config.RanchConfig.get().maxAnimalsPerPlayer()) {
+                player.sendMessage(Message.translation("cozyranch_rehome.accept.full"));
+                return;
+            }
+            r.ownerId = opener;
+            r.following = false;
         }
         if (!recovery.respawn(world, store, r, near)) {
+            if (takeOver) r.ownerId = previous;
             player.sendMessage(Message.translation("cozyranch_animal.crate.no_room"));
             return;
         }
         inventory.replaceItemStackInSlot(slot, crate, crate.withMetadata(null));
-        RanchChat.tell(player, Message.translation("cozyranch_animal.crate.released").param("animal", name(r, player.getLanguage())));
+        if (!takeOver) {
+            RanchChat.tell(player, Message.translation("cozyranch_animal.crate.released").param("animal", name(r, player.getLanguage())));
+            return;
+        }
+        Ranch.animals().markDirty(r);
+        LOG.info("Ranch animal " + r.animalId + " (" + r.speciesId + ") left a capture crate: owner " + previous + " -> " + opener);
+        player.sendMessage(Message.translation("cozyranch_rehome.transfer.received").param("animal", name(r, player.getLanguage())));
+        PlayerRef seller = Universe.get().getPlayer(previous);
+        if (seller != null) {
+            seller.sendMessage(Message.translation("cozyranch_rehome.transfer.given").param("animal", name(r, seller.getLanguage()))
+                .param("player", player.getUsername()));
+        }
+        com.hexvane.cozytalesranching.api.event.RanchEvents.fire(
+            new com.hexvane.cozytalesranching.api.event.AnimalOwnerChangedEvent(r.view(), previous, opener));
     }
 
     /** A player has joined: the tooltip of any crate they may come across. Text is theirs alone, in their language. */

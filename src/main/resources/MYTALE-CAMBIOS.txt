@@ -11,8 +11,9 @@ Version modificada por MyTale (mytale.es). Cambios respecto del original 0.6.4:
   no cria. Antes se podia criar sin limite sacando a los bebes de la casa.
 - Nuevo ajuste MaxHousesPerPlayer en RanchConfig.json (16 por defecto). Al llegar al maximo no se pueden colocar mas
   casas. El personal con cozyranch.admin.manageany no tiene limite.
-- Caja de captura. Solo el dueño del animal (o el personal con cozyranch.admin.manageany) puede abrirla. Abrirla no
-  cambiaba el dueño, asi que quien vendia una caja podia recuperar el animal.
+- Caja de captura. Quien la abre pasa a ser el dueño del animal, como con /ranch accept (hace falta el permiso
+  cozyranch.transfer y no superar MaxAnimalsPerPlayer). Antes abrirla no cambiaba el dueño, asi que quien vendia una
+  caja podia recuperar el animal. El personal con cozyranch.admin.manageany la abre sin quedarse el animal.
 - Bostas. Los animales solo las dejan alrededor de su casa y nunca mientras siguen a su dueño. Antes podian dejarlas
   en terrenos ajenos o en el spawn, fuera del limite de bostas por casa.
 - BehaviourPlanner (juegos y paseos de los animales, solo visual) no se ejecuta en un mundo sin jugadores.
