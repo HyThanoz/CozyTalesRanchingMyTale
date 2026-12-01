@@ -164,7 +164,7 @@ final class HouseResidents {
                 spot = findSpot(world, spawnable, house, new Vector3d(r.lastX, r.lastY, r.lastZ));
             }
             if (spot == null) {
-                log("Ranch animal " + r.animalId + " cannot come out of house " + house.houseId + ": no room at the door");
+                debug("Ranch animal " + r.animalId + " cannot come out of house " + house.houseId + ": no room at the door");
                 return false;
             }
             Ref<EntityStore> old = live(world, r);
@@ -259,7 +259,7 @@ final class HouseResidents {
         Spot spot = findSpot(world, spawnable, house, centre, SPOT_LEVEL_RANGE, why);
         if (spot == null) spot = findSpot(world, spawnable, house, centre, SPOT_ANY_RANGE, why);
         if (spot == null) {
-            log("No spawn spot near " + (int) Math.floor(centre.x) + " " + (int) Math.floor(centre.y) + " " + (int) Math.floor(centre.z)
+            debug("No spawn spot near " + (int) Math.floor(centre.x) + " " + (int) Math.floor(centre.y) + " " + (int) Math.floor(centre.z)
                 + ":" + (why.length() > 500 ? why.substring(0, 500) + " ..." : why));
         }
         return spot;
@@ -283,7 +283,7 @@ final class HouseResidents {
             SpawningContext ctx = new SpawningContext();
             try {
                 if (!ctx.setSpawnable(spawnable)) {
-                    log("No spawn spot for " + house.houseId + ": " + ctx.getLastResult());
+                    debug("No spawn spot for " + house.houseId + ": " + ctx.getLastResult());
                     return null;
                 }
                 if (!ctx.set(world, x + 0.5, centre.y, z + 0.5, false, verticalRange)) {

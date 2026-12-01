@@ -31,7 +31,7 @@ public final class BreedingRules {
 
     /** Why a house did or did not breed this morning. The names are lang key suffixes for the debug command. */
     public enum Outcome {
-        BRED, SERVER_DISABLED, HOUSE_DISABLED, NO_OWNER, NO_PERMISSION, UNKNOWN_SPECIES, HABITAT, FULL, NO_PAIR
+        BRED, SERVER_DISABLED, HOUSE_DISABLED, NO_OWNER, NO_PERMISSION, UNKNOWN_SPECIES, HABITAT, FULL, NO_PAIR, OWNER_FULL
     }
 
     public record Plan(@Nonnull Outcome outcome, @Nullable AnimalRecord parentA, @Nullable AnimalRecord parentB, int babies,

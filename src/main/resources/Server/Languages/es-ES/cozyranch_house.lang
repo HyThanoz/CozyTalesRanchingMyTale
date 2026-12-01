@@ -1,5 +1,6 @@
 hint.use=Presiona [{key}] para usar
 place.no_permission=No tienes permiso para colocar casas de animales.
+place.limit=Ya tienes {max} casas de animales, el máximo permitido. Rompe una para colocar otra.
 place.done=Colocaste {house}. Tiene espacio para {capacity} animales. Acércate con los animales que te siguen y úsala para que se muden.
 break.not_owner=Esta casa pertenece a {owner}.
 break.done=Se quitó {house}. {count} residentes se quedaron sin casa otra vez.

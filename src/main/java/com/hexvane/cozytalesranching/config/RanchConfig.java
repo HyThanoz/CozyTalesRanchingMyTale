@@ -38,6 +38,7 @@ public final class RanchConfig {
     private double habitatScanIntervalSeconds = 120.0;
     private int habitatScanRadius = 12;
     private int maxAnimalsPerPlayer = 64;
+    private int maxHousesPerPlayer = 16;
     private double saveDebounceSeconds = 10.0;
     private int recoveryDelaySeconds = 60;
     private int deathRespawnCooldownMinutes = 30;
@@ -67,6 +68,7 @@ public final class RanchConfig {
         .append(new KeyedCodec<>("HabitatScanIntervalSeconds", Codec.DOUBLE), (c, v) -> c.habitatScanIntervalSeconds = v, c -> c.habitatScanIntervalSeconds).add()
         .append(new KeyedCodec<>("HabitatScanRadius", Codec.INTEGER), (c, v) -> c.habitatScanRadius = v, c -> c.habitatScanRadius).add()
         .append(new KeyedCodec<>("MaxAnimalsPerPlayer", Codec.INTEGER), (c, v) -> c.maxAnimalsPerPlayer = v, c -> c.maxAnimalsPerPlayer).add()
+        .append(new KeyedCodec<>("MaxHousesPerPlayer", Codec.INTEGER), (c, v) -> c.maxHousesPerPlayer = v, c -> c.maxHousesPerPlayer).add()
         .append(new KeyedCodec<>("SaveDebounceSeconds", Codec.DOUBLE), (c, v) -> c.saveDebounceSeconds = v, c -> c.saveDebounceSeconds).add()
         .append(new KeyedCodec<>("RecoveryDelaySeconds", Codec.INTEGER), (c, v) -> c.recoveryDelaySeconds = v, c -> c.recoveryDelaySeconds).add()
         .append(new KeyedCodec<>("DeathRespawnCooldownMinutes", Codec.INTEGER), (c, v) -> c.deathRespawnCooldownMinutes = v, c -> c.deathRespawnCooldownMinutes).add()
@@ -139,6 +141,7 @@ public final class RanchConfig {
     public double habitatScanIntervalSeconds() { return Math.max(15.0, habitatScanIntervalSeconds); }
     public int habitatScanRadius() { return Math.clamp(habitatScanRadius, 4, 24); }
     public int maxAnimalsPerPlayer() { return Math.max(1, maxAnimalsPerPlayer); }
+    public int maxHousesPerPlayer() { return Math.max(1, maxHousesPerPlayer); }
     public double saveDebounceSeconds() { return Math.max(1.0, saveDebounceSeconds); }
     public int recoveryDelaySeconds() { return Math.max(5, recoveryDelaySeconds); }
     /** How long a killed animal stays gone before it can come back. 0 turns the wait off. */

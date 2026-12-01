@@ -1,5 +1,6 @@
 hint.use=Press [{key}] to use
 place.no_permission=You are not allowed to place animal houses.
+place.limit=You already have {max} animal houses, the most allowed. Break one to place another.
 place.done={house} placed. It has room for {capacity} animals. Bring followers close and use it to move them in.
 break.not_owner=This house belongs to {owner}.
 break.done={house} was taken down. {count} residents are homeless again.

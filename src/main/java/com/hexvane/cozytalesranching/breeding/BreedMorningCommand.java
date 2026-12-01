@@ -67,6 +67,7 @@ final class BreedMorningCommand extends AbstractPlayerCommand {
             case HABITAT -> "cozyranch_breeding.debug.morning.habitat";
             case FULL -> "cozyranch_breeding.debug.morning.full";
             case NO_PAIR -> "cozyranch_breeding.debug.morning.noPair";
+            case OWNER_FULL -> "cozyranch_breeding.debug.morning.ownerFull";
         };
     }
 }

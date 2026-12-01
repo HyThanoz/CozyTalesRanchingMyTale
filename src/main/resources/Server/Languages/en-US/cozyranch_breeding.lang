@@ -38,6 +38,7 @@ debug.morning.unknownSpecies=House {house} is for a species that is not loaded.
 debug.morning.habitat=The habitat around house {house} is missing something it needs.
 debug.morning.full=House {house} is full ({residents} of {capacity}).
 debug.morning.noPair=House {house} has {eligible} animals ready to breed; it needs two.
+debug.morning.ownerFull=The owner of house {house} already has the most animals allowed.
 debug.morning.habitatUnscanned=The habitat has not been checked yet, so it counts as fine.
 debug.growup.none=You have no babies in this world.
 debug.growup.grew=Animal {id} is grown up (role {role}).

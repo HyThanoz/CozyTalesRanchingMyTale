@@ -38,6 +38,7 @@ debug.morning.unknownSpecies=A casa {house} é para uma espécie que não está 
 debug.morning.habitat=O habitat ao redor da casa {house} está faltando algo que ele precisa.
 debug.morning.full=A casa {house} está cheia ({residents} de {capacity}).
 debug.morning.noPair=A casa {house} tem {eligible} animais prontos para reprodução; ela precisa de dois.
+debug.morning.ownerFull=O dono da casa {house} já tem o máximo de animais permitido.
 debug.morning.habitatUnscanned=O habitat ainda não foi verificado, então conta como adequado.
 debug.growup.none=Você não tem filhotes neste mundo.
 debug.growup.grew=O animal {id} está crescido (papel {role}).

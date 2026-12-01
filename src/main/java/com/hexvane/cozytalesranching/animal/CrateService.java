@@ -119,6 +119,12 @@ final class CrateService {
             player.sendMessage(Message.translation("cozyranch_animal.crate.stale"));
             return;
         }
+        // MyTale: only the owner (or staff with manageany) opens it. Opening never changed the owner, so a sold crate
+        // left the seller able to take the animal back.
+        if (r.ownerId != null && !r.ownerId.equals(player.getUuid()) && !RanchPermissions.has(player.getUuid(), RanchPermissions.ADMIN_MANAGE_ANY)) {
+            player.sendMessage(Message.translation("cozyranch_animal.crate.not_yours"));
+            return;
+        }
         if (!recovery.respawn(world, store, r, near)) {
             player.sendMessage(Message.translation("cozyranch_animal.crate.no_room"));
             return;

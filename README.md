@@ -62,7 +62,8 @@ Settings live in `RanchConfig.json` in the mod's data folder (written on first s
 | Setting | Default | Meaning |
 | --- | --- | --- |
 | `TamingBlockedWorlds` | none | Worlds where animals cannot be befriended or claimed |
-| `MaxAnimalsPerPlayer` | 64 | How many animals one player can keep |
+| `MaxAnimalsPerPlayer` | 64 | How many animals one player can keep (MyTale build: babies count too) |
+| `MaxHousesPerPlayer` | 16 | How many animal houses one player can place (MyTale build) |
 | `DisabledSpecies` | none | Species to leave out, e.g. `frog` |
 | `AdoptVanillaTamed` | true | Animals tamed the vanilla way join the ranch |
 | `ProtectOwnedAnimals` | true | Players cannot hurt owned animals; lost animals come back |

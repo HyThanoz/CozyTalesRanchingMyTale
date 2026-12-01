@@ -124,6 +124,12 @@ final class PoopService {
                 TransformComponent tc = store.getComponent(ref, TransformComponent.getComponentType());
                 if (tc == null) continue;
                 Vector3d p = tc.getPosition();
+                // MyTale: only round its own house, where the house limit counts, and never while following its owner.
+                int reach = houseReach(t);
+                if (r.following || Math.abs(p.x - house.doorX) > reach || Math.abs(p.z - house.doorZ) > reach) {
+                    skipped.merge("away", 1, Integer::sum);
+                    continue;
+                }
                 Outcome o = drop(world, blocks, house, (int) Math.floor(p.x), (int) Math.floor(p.y + 0.05), (int) Math.floor(p.z));
                 switch (o.what()) {
                     case "place" -> placed++;

@@ -336,7 +336,8 @@ public final class ProduceService implements Ranch.ProduceStorage {
             RanchSounds.play(RanchSounds.PRODUCE_COLLECT, house.doorX, house.doorY, house.doorZ, es);
             store.scheduleSave();
         }
-        LOG.info("Collect from house " + house.houseId + " by " + player.getUsername() + ": moved " + moved + " " + movedItems
+        // MyTale: one line per collect with the player's name, only with DebugLogging on.
+        if (com.hexvane.cozytalesranching.config.RanchConfig.get().debugLogging()) LOG.info("Collect from house " + house.houseId + " by " + player.getUsername() + ": moved " + moved + " " + movedItems
             + ", " + left + " left, " + needBucket + " waiting for a bucket");
         return new CollectResult(false, moved, left, needBucket, movedItems);
     }

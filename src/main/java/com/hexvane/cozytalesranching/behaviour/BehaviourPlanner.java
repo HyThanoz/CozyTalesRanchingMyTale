@@ -159,6 +159,14 @@ final class BehaviourPlanner {
         }
         WorldBlocks blocks = new WorldBlocks(world);
         List<Seen> players = players(world, store);
+        // MyTale: with nobody in the world the planner only moves animals no one can see. Skip it until a player is
+        // back, once every running behaviour in this world has finished.
+        if (players.isEmpty() && sessions.values().stream().noneMatch(s -> world.getName().equals(s.world))) {
+            lastPassResidents = 0;
+            lastPassReads = 0;
+            lastPassNanos = System.nanoTime() - t0;
+            return;
+        }
         double dayLength = (double) world.getDaytimeDurationSeconds() + world.getNighttimeDurationSeconds();
         double range = RanchConfig.get().homeRangeRadius();
 

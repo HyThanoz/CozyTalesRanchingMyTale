@@ -67,6 +67,14 @@ final class HousePlacement {
                 player.sendMessage(Message.translation("cozyranch_house.place.no_permission"));
                 return;
             }
+            // MyTale: at most MaxHousesPerPlayer houses each (staff with manageany excepted).
+            int maxHouses = com.hexvane.cozytalesranching.config.RanchConfig.get().maxHousesPerPlayer();
+            if (Ranch.houses().ownedBy(player.getUuid()).size() >= maxHouses
+                && !RanchPermissions.has(player.getUuid(), RanchPermissions.ADMIN_MANAGE_ANY)) {
+                event.setCancelled(true);
+                player.sendMessage(Message.translation("cozyranch_house.place.limit").param("max", maxHouses));
+                return;
+            }
             World world = store.getExternalData().getWorld();
             Vector3i pos = new Vector3i(event.getTargetBlock());
             UUID playerId = player.getUuid();

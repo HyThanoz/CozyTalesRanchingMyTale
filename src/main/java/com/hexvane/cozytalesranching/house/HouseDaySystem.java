@@ -139,7 +139,7 @@ final class HouseDaySystem extends TickingSystem<EntityStore> {
             HouseDayHooks.fireMorning(world, house, Ranch.animals().inHouse(house.houseId));
             house.lastMorningDay = Math.max(house.lastMorningDay, cycleDay);
             houses.markDirty(house);
-            HouseResidents.log("House " + house.houseId + " morning (day " + cycleDay + ")");
+            HouseResidents.debug("House " + house.houseId + " morning (day " + cycleDay + ")");
         }
         double range = RanchConfig.get().homeRangeRadius();
         // with no player near the door is paused: residents stay inside and come out when one comes back
@@ -209,7 +209,7 @@ final class HouseDaySystem extends TickingSystem<EntityStore> {
         if (!someoneOut && houses.nightfallDay(house.houseId) != cycleDay) {
             HouseDayHooks.fireNightfall(world, house, Ranch.animals().inHouse(house.houseId));
             houses.setNightfallDay(house, cycleDay);
-            HouseResidents.log("House " + house.houseId + " nightfall (day " + cycleDay + ")");
+            HouseResidents.debug("House " + house.houseId + " nightfall (day " + cycleDay + ")");
         }
     }
 

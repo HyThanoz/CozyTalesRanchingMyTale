@@ -74,6 +74,15 @@ final class BreedingService implements HouseDayHooks.Hook {
         long now = System.currentTimeMillis();
         TraitBook book = TraitRegistry.get();
         BreedingRules.Plan plan = BreedingRules.plan(house, residents, species, book, settings, mayBreed, now, ThreadLocalRandom.current());
+        if (plan.outcome() == BreedingRules.Outcome.BRED && house.ownerId != null) {
+            // MyTale: babies count toward MaxAnimalsPerPlayer like tamed animals. At the limit the house does not breed.
+            int room = config.maxAnimalsPerPlayer() - Ranch.animals().ownedBy(house.ownerId).size();
+            if (room <= 0) {
+                plan = new BreedingRules.Plan(BreedingRules.Outcome.OWNER_FULL, null, null, 0, plan.habitatUnscanned(), plan.eligible());
+            } else if (plan.babies() > room) {
+                plan = new BreedingRules.Plan(plan.outcome(), plan.parentA(), plan.parentB(), room, plan.habitatUnscanned(), plan.eligible());
+            }
+        }
         if (plan.outcome() == BreedingRules.Outcome.BRED && species != null) breed(world, house, species, book, plan, now);
         else if (config.debugLogging()) LOGGER.atInfo().log("Breeding: house %s did not breed: %s", house.houseId, plan.outcome());
         return plan;
