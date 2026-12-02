@@ -59,7 +59,10 @@ final class CaptureCrateInteraction extends UseCaptureCrateInteraction {
             context.getState().state = InteractionState.Failed;
             return;
         }
-        CrateService.capture(cb.getExternalData().getWorld(), cb, player, record, target, hotbar.getInventory(), hotbar.getActiveSlot(), crate, fullIcon);
+        if (!CrateService.capture(cb.getExternalData().getWorld(), cb, player, record, target, hotbar.getInventory(), hotbar.getActiveSlot(), crate, fullIcon)) {
+            context.getState().state = InteractionState.Failed;
+            return;
+        }
         cb.removeEntity(target, RemoveReason.REMOVE);
     }
 

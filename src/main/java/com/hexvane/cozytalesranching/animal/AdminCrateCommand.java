@@ -92,7 +92,7 @@ final class AdminCrateCommand extends AbstractCommandCollection {
             short slot = hotbar.getActiveSlot();
             ItemStack crate = new ItemStack("Tool_Capture_Crate", 1);
             hotbar.getInventory().setItemStackForSlot(slot, crate);
-            CrateService.capture(world, store, playerRef, record, target, hotbar.getInventory(), slot, crate, "Icons/ItemsGenerated/Tool_Capture_Crate_Full.png");
+            if (!CrateService.capture(world, store, playerRef, record, target, hotbar.getInventory(), slot, crate, "Icons/ItemsGenerated/Tool_Capture_Crate_Full.png")) return;
             store.removeEntity(target, RemoveReason.REMOVE);
             context.sendMessage(Message.translation("cozyranch_animal.admin.crate.taken")
                 .param("id", record.animalId.toString()).param("tooltip", CrateService.tooltip(record, playerRef.getLanguage())));

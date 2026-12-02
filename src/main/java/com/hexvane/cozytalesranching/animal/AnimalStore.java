@@ -203,6 +203,18 @@ final class AnimalStore {
         return r.generation;
     }
 
+    /** MyTale: undoes {@link #crate} when the crate could not be filled. The entity keeps its incarnation. */
+    synchronized void uncrate(@Nonnull AnimalRecord r, long generation, @Nullable UUID entityUuid, @Nonnull AnimalRecord.State state,
+                              boolean following, long deathCooldownUntilMs) {
+        r.generation = generation;
+        r.entityUuid = entityUuid;
+        r.state = state;
+        r.following = following;
+        r.deathCooldownUntilMs = deathCooldownUntilMs;
+        reindex(r);
+        changed(r);
+    }
+
     /** Every record in a capture crate, in any world. */
     @Nonnull
     synchronized List<AnimalRecord> crated() {

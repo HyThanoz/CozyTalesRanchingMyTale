@@ -55,6 +55,9 @@ final class AnimalDeathSystem extends DeathSystems.OnDeathSystem {
         UUIDComponent uuid = cb.getComponent(ref, uuidType);
         if (marker == null || marker.animalId() == null || uuid == null) return;
         UUID animalId = marker.animalId();
+        // MyTale: no drops from any entity of an owned animal, stale copies included (they return before the rest).
+        AnimalRecord ownedRecord = registry.store().get(animalId);
+        if (ownedRecord != null && ownedRecord.ownerId != null) death.setItemsLossMode(DeathConfig.ItemsLossMode.NONE);
         if (!registry.isCurrent(animalId, uuid.getUuid(), marker.generation())) return;
         // presence is cleared exactly once per incarnation, so a repeated death callback does nothing
         if (!AnimalPresence.removeIfRef(animalId, ref)) return;

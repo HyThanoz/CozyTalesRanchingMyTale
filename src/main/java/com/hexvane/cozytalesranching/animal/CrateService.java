@@ -63,10 +63,10 @@ final class CrateService {
      * list of small animals does not apply. The record goes first, so the entity's removal, which the caller queues right
      * after this, does not read as a lost animal.
      */
-    static void capture(@Nonnull World world, @Nonnull ComponentAccessor<EntityStore> accessor, @Nonnull PlayerRef player, @Nonnull AnimalRecord r, @Nonnull Ref<EntityStore> target,
+    static boolean capture(@Nonnull World world, @Nonnull ComponentAccessor<EntityStore> accessor, @Nonnull PlayerRef player, @Nonnull AnimalRecord r, @Nonnull Ref<EntityStore> target,
                         @Nonnull ItemContainer inventory, short slot, @Nonnull ItemStack crate, @Nullable String fullIcon) {
         PersistentAnimalRegistry registry = AnimalFeature.registry();
-        if (registry == null) return;
+        if (registry == null) return false;
         CapturedNPCMetadata captured = new CapturedNPCMetadata();
         captured.setFullItemIcon(fullIcon);
         NPCEntity npc = accessor.getComponent(target, NPCEntity.getComponentType());
@@ -76,18 +76,29 @@ final class CrateService {
             captured.setIconPath(look.getIcon());
             captured.setFullItemIcon(look.getIcon());
         }
+        long prevGeneration = r.generation;
+        UUID prevEntity = r.entityUuid;
+        AnimalRecord.State prevState = r.state;
+        boolean prevFollowing = r.following;
+        long prevCooldown = r.deathCooldownUntilMs;
         long generation = registry.store().crate(r);
         registry.scheduleSave();
         captured.setNpcNameKey(CrateRules.roleKey(r.animalId));
         ItemStack holding = crate.withMetadata(CapturedNPCMetadata.KEYED_CODEC, captured)
             .withMetadata(CrateMetadata.KEYED_CODEC, new CrateMetadata(r.animalId, generation));
-        inventory.replaceItemStackInSlot(slot, crate, holding);
+        if (!inventory.replaceItemStackInSlot(slot, crate, holding).succeeded()) {
+            // MyTale: the crate was not filled (the slot changed), so the animal stays out instead of being lost.
+            registry.store().uncrate(r, prevGeneration, prevEntity, prevState, prevFollowing, prevCooldown);
+            registry.scheduleSave();
+            return false;
+        }
         LOG.info("Ranch animal " + r.animalId + " (" + r.speciesId + ") went into a capture crate held by " + player.getUsername());
         world.execute(() -> {
             moveOut(player, r);
             for (PlayerRef online : Universe.get().getPlayers()) send(online, List.of(r));
             RanchChat.tell(player, Message.translation("cozyranch_animal.crate.captured").param("animal", name(r, player.getLanguage())));
         });
+        return true;
     }
 
     /** A crated animal lives nowhere: its place in the house is free, and a lost crate cannot hold a place forever. */
@@ -124,6 +135,7 @@ final class CrateService {
         // the seller. Staff with manageany open it without taking it over.
         UUID opener = player.getUuid();
         UUID previous = r.ownerId;
+        boolean wasFollowing = r.following;
         boolean takeOver = previous != null && !previous.equals(opener) && !RanchPermissions.has(opener, RanchPermissions.ADMIN_MANAGE_ANY);
         if (takeOver) {
             if (!RanchPermissions.has(opener, RanchPermissions.TRANSFER)) {
@@ -138,7 +150,10 @@ final class CrateService {
             r.following = false;
         }
         if (!recovery.respawn(world, store, r, near)) {
-            if (takeOver) r.ownerId = previous;
+            if (takeOver) {
+                r.ownerId = previous;
+                r.following = wasFollowing;
+            }
             player.sendMessage(Message.translation("cozyranch_animal.crate.no_room"));
             return;
         }

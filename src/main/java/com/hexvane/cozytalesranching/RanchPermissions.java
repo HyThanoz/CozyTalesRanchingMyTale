@@ -43,6 +43,8 @@ public final class RanchPermissions {
 
     public static boolean has(@Nonnull UUID player, @Nonnull String node) {
         PermissionsModule module = PermissionsModule.get();
-        return module == null || module.hasPermission(player, node);
+        // MyTale: with no permissions module, player nodes stay open but admin nodes stay closed.
+        if (module == null) return !node.startsWith(ADMIN);
+        return module.hasPermission(player, node);
     }
 }

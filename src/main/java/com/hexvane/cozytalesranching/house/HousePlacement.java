@@ -43,6 +43,8 @@ import org.joml.Vector3i;
  */
 final class HousePlacement {
     private static final Logger LOG = Logger.getLogger("CozyTalesRanching");
+    /** MyTale: houses placed whose record is not made yet (confirmPlaced still queued), counted toward the limit. */
+    private static final java.util.Map<UUID, Integer> PENDING = new java.util.concurrent.ConcurrentHashMap<>();
 
     private HousePlacement() {}
 
@@ -69,7 +71,7 @@ final class HousePlacement {
             }
             // MyTale: at most MaxHousesPerPlayer houses each (staff with manageany excepted).
             int maxHouses = com.hexvane.cozytalesranching.config.RanchConfig.get().maxHousesPerPlayer();
-            if (Ranch.houses().ownedBy(player.getUuid()).size() >= maxHouses
+            if (Ranch.houses().ownedBy(player.getUuid()).size() + PENDING.getOrDefault(player.getUuid(), 0) >= maxHouses
                 && !RanchPermissions.has(player.getUuid(), RanchPermissions.ADMIN_MANAGE_ANY)) {
                 event.setCancelled(true);
                 player.sendMessage(Message.translation("cozyranch_house.place.limit").param("max", maxHouses));
@@ -79,7 +81,14 @@ final class HousePlacement {
             Vector3i pos = new Vector3i(event.getTargetBlock());
             UUID playerId = player.getUuid();
             String speciesId = species.get().Id;
-            world.execute(() -> confirmPlaced(world, playerId, speciesId, blockId, pos.x, pos.y, pos.z));
+            PENDING.merge(playerId, 1, Integer::sum);
+            world.execute(() -> {
+                try {
+                    confirmPlaced(world, playerId, speciesId, blockId, pos.x, pos.y, pos.z);
+                } finally {
+                    PENDING.computeIfPresent(playerId, (k, v) -> v <= 1 ? null : v - 1);
+                }
+            });
         }
 
         @Nullable
