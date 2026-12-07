@@ -234,7 +234,8 @@ final class CareWorld {
         care.store().recordMeal(record.animalId, w, best.kind(), ctx.nowMs());
         if (best.feedBonus() != null) {
             Feeding.apply(record, best.item(), config, ctx.nowMs());
-            LOGGER.atInfo().log("Care: ranch animal %s ate %s from the trough at %d %d %d: bonus %s until %d",
+            // MyTale: one line per trough meal, only with DebugLogging on (hundreds a day, also with nobody online).
+            if (RanchConfig.get().debugLogging()) LOGGER.atInfo().log("Care: ranch animal %s ate %s from the trough at %d %d %d: bonus %s until %d",
                 record.animalId, best.item(), bestTrough.x(), bestTrough.y(), bestTrough.z(), record.feedBonus, record.feedBonusUntilMs);
         }
         if (best.kind() == FoodKind.FAVORITE) {

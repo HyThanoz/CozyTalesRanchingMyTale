@@ -6,6 +6,10 @@ This is a modified version by MyTale (mytale.es). The changes are listed below.
 CozyTalesRanching, de Hexvane (Cozy Tales: Ranching), CC BY 4.0.
 Version modificada por MyTale (mytale.es). Cambios respecto del original 0.6.4:
 
+0.6.4-4
+- CareWorld. La linea de cada comida en el comedero solo sale con DebugLogging activado (eran cientos al dia,
+  tambien sin nadie conectado).
+
 0.6.4-3
 - Las crias cuentan para MaxAnimalsPerPlayer (64) igual que los animales domados. Con el maximo alcanzado la casa
   no cria. Antes se podia criar sin limite sacando a los bebes de la casa.
