@@ -1,3 +1,4 @@
 # CurseForge uploads made by publishCurseForge: version, file id, time, game versions, release type
 # 0.6.4 was uploaded by hand before this task existed (date from its release commit).
 0.6.4	manual	2026-11-09	-	-
+0.7.0	10200335	2026-12-10T19:49:15.546267300Z	0.8	release
