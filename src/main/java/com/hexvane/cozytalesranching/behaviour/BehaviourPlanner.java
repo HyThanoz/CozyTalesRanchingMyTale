@@ -27,7 +27,7 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.ParticleUtil;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.role.support.MarkedEntitySupport;
 import com.hypixel.hytale.server.npc.role.support.StateSupport;
 import java.util.ArrayList;
@@ -267,7 +267,7 @@ final class BehaviourPlanner {
     @Nonnull
     private Snapshot snapshot(@Nonnull Store<EntityStore> store, @Nonnull Ref<EntityStore> ref, @Nonnull AnimalRecord r, @Nonnull HouseRecord house,
                               boolean day, long now, double range) {
-        NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
         StateSupport states = store.getComponent(ref, StateSupport.getComponentType());
         TransformComponent t = store.getComponent(ref, TransformComponent.getComponentType());
         String role = npc != null ? npc.getRoleName() : null;
@@ -407,7 +407,7 @@ final class BehaviourPlanner {
 
     /** Hands the movement to the role and remembers the session. Starts acting at once for in-place kinds. */
     private void begin(@Nonnull Store<EntityStore> store, @Nonnull Ref<EntityStore> ref, @Nonnull AnimalRecord r, @Nonnull Session s, long now) {
-        NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
         StateSupport states = store.getComponent(ref, StateSupport.getComponentType());
         if (npc == null || states == null) return;
         if (s.spot != null) npc.setLeashPoint(s.spot);
@@ -476,7 +476,7 @@ final class BehaviourPlanner {
         s.actUntilMs = now + (long) (s.seconds * 1000);
         s.nextRepeatMs = now + (long) (Math.max(1, s.def.RepeatSeconds) * 1000);
         if (s.kind == Kind.HERE || s.kind == Kind.REST || s.kind == Kind.TROUGH || s.kind == Kind.TOY || s.kind == Kind.RETREAT) {
-            NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+            NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
             if (npc != null) npc.setLeashPoint(position(store, ref));
         }
         if (s.clip != null) play(store, ref, s.clip, true);
@@ -517,7 +517,7 @@ final class BehaviourPlanner {
     }
 
     private static void toIdle(@Nonnull Store<EntityStore> store, @Nonnull Ref<EntityStore> ref, @Nonnull Vector3d leash, boolean clearTarget) {
-        NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
         StateSupport states = store.getComponent(ref, StateSupport.getComponentType());
         if (npc == null || states == null || npc.getRole() == null || npc.getRole().isRoleChangeRequested()) return;
         if (clearTarget) {

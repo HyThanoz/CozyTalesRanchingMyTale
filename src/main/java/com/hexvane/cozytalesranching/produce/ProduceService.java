@@ -199,7 +199,7 @@ public final class ProduceService implements Ranch.ProduceStorage {
         if (r.state == AnimalRecord.State.ACTIVE && r.entityUuid != null) {
             var ref = world.getEntityStore().getRefFromUUID(r.entityUuid);
             if (ref != null && ref.isValid()) {
-                var npc = world.getEntityStore().getStore().getComponent(ref, com.hypixel.hytale.server.npc.entities.NPCEntity.getComponentType());
+                var npc = world.getEntityStore().getStore().getComponent(ref, com.hypixel.hytale.server.npc.components.NPCComponent.getComponentType());
                 if (npc != null && npc.getRoleName() != null) return npc.getRoleName();
             }
         }

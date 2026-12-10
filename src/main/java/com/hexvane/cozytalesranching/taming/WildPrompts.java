@@ -34,7 +34,7 @@ import com.hypixel.hytale.server.core.modules.entity.component.TransformComponen
 import com.hypixel.hytale.server.core.modules.entity.tracker.EntityTrackerSystems;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.systems.RoleSystems;
 import java.util.Map;
 import java.util.Set;
@@ -73,7 +73,7 @@ public final class WildPrompts {
     /** The species a wild animal belongs to when the mod handles Use on it, or null. */
     @Nullable
     static SpeciesDefinition wildSpecies(@Nonnull Ref<EntityStore> animal, @Nonnull ComponentAccessor<EntityStore> accessor) {
-        NPCEntity npc = accessor.getComponent(animal, NPCEntity.getComponentType());
+        NPCComponent npc = accessor.getComponent(animal, NPCComponent.getComponentType());
         if (npc == null || npc.getRoleName() == null) return null;
         RoleMatch match = SpeciesRegistry.byRole(npc.getRoleName()).orElse(null);
         if (!isWildRanchKind(match)) return null;
@@ -121,7 +121,7 @@ public final class WildPrompts {
      * ours is what the client keeps. Ordered after the NPC behaviour tick and the queue-update group, before SendPackets.
      */
     static final class Repair extends EntityTickingSystem<EntityStore> {
-        private final Query<EntityStore> query = Query.and(EntityTrackerSystems.Visible.getComponentType(), Interactable.getComponentType(), NPCEntity.getComponentType());
+        private final Query<EntityStore> query = Query.and(EntityTrackerSystems.Visible.getComponentType(), Interactable.getComponentType(), NPCComponent.getComponentType());
         /** After the NPC behaviour tick (the role's own hint) and the marker updates, before packets go out. */
         private final Set<Dependency<EntityStore>> dependencies = Set.of(
             new SystemDependency<>(Order.AFTER, RoleSystems.BehaviourTickSystem.class),
@@ -145,7 +145,7 @@ public final class WildPrompts {
             EntityTrackerSystems.Visible visible = chunk.getComponent(index, EntityTrackerSystems.Visible.getComponentType());
             if (visible == null || visible.visibleTo.isEmpty()) return;
             // not one of our wild roles: never copy its queued updates (toUpdatesArray makes a new array each call)
-            NPCEntity npc = chunk.getComponent(index, NPCEntity.getComponentType());
+            NPCComponent npc = chunk.getComponent(index, NPCComponent.getComponentType());
             if (npc == null || !isWildRanchRole(npc.getRoleName())) return;
             Ref<EntityStore> ref = chunk.getReferenceTo(index);
             SpeciesDefinition species = null;

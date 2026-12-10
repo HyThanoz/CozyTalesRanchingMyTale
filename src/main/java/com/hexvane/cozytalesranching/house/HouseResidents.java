@@ -18,7 +18,7 @@ import com.hypixel.hytale.server.core.modules.entity.component.TransformComponen
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.npc.NPCPlugin;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.role.support.MarkedEntitySupport;
 import com.hypixel.hytale.server.npc.role.support.StateSupport;
 import com.hypixel.hytale.server.spawning.ISpawnableWithModel;
@@ -58,19 +58,19 @@ final class HouseResidents {
     }
 
     /** Our ranch roles have the Idle, Stay and GoHome states; adopted vanilla roles do not. */
-    static boolean hasHomeStates(@Nullable NPCEntity npc) {
+    static boolean hasHomeStates(@Nullable NPCComponent npc) {
         if (npc == null || npc.getRoleName() == null) return false;
         return SpeciesRegistry.byRole(npc.getRoleName())
             .map(m -> m.kind() == RoleKind.RANCH || m.kind() == RoleKind.RANCH_BABY)
             .orElse(false);
     }
 
-    static void rememberRole(@Nonnull UUID animalId, @Nullable NPCEntity npc) {
+    static void rememberRole(@Nonnull UUID animalId, @Nullable NPCComponent npc) {
         if (npc != null && npc.getRoleName() != null) LAST_ROLE.put(animalId, npc.getRoleName());
     }
 
     /** Points the animal's home (leash point) at the door. Cheap when it already is. */
-    static void leashToDoor(@Nonnull NPCEntity npc, @Nonnull HouseRecord house) {
+    static void leashToDoor(@Nonnull NPCComponent npc, @Nonnull HouseRecord house) {
         Vector3d leash = npc.getLeashPoint();
         double dx = leash.x - house.doorX, dy = leash.y - house.doorY, dz = leash.z - house.doorZ;
         if (dx * dx + dy * dy + dz * dz > 0.25) npc.setLeashPoint(HouseBlocks.door(house));
@@ -78,7 +78,7 @@ final class HouseResidents {
 
     /** Sets a state our roles define, unless the role is about to change. */
     static void setState(@Nonnull Ref<EntityStore> ref, @Nonnull Store<EntityStore> store, @Nonnull String state) {
-        NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
         StateSupport states = store.getComponent(ref, StateSupport.getComponentType());
         if (npc == null || states == null || npc.getRole() == null || npc.getRole().isRoleChangeRequested()) return;
         if (state.equals(stateName(states))) return;
@@ -98,7 +98,7 @@ final class HouseResidents {
 
     /** A resident that just moved in (or stopped following) heads for its home range. */
     static void sendHome(@Nonnull Ref<EntityStore> ref, @Nonnull Store<EntityStore> store, @Nonnull HouseRecord house) {
-        NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
         if (!hasHomeStates(npc)) return;
         leashToDoor(npc, house);
         setState(ref, store, STATE_IDLE);
@@ -106,7 +106,7 @@ final class HouseResidents {
 
     /** A former resident stays where it is: home becomes the spot it stands on. */
     static void releaseHome(@Nonnull Ref<EntityStore> ref, @Nonnull Store<EntityStore> store) {
-        NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
         TransformComponent t = store.getComponent(ref, TransformComponent.getComponentType());
         if (npc == null || t == null) return;
         npc.setLeashPoint(new Vector3d(t.getPosition()));
@@ -119,7 +119,7 @@ final class HouseResidents {
      * entity (no drops; the animal role leaves a STORED record alone when its entity goes).
      */
     static void storeInside(@Nonnull Store<EntityStore> store, @Nonnull HouseRecord house, @Nonnull AnimalRecord r, @Nullable Ref<EntityStore> ref) {
-        NPCEntity npc = ref != null ? store.getComponent(ref, NPCEntity.getComponentType()) : null;
+        NPCComponent npc = ref != null ? store.getComponent(ref, NPCComponent.getComponentType()) : null;
         String role = npc != null ? npc.getRoleName() : LAST_ROLE.get(r.animalId);
         if (role != null && !role.isEmpty()) r.spawnRole = role;
         r.state = AnimalRecord.State.STORED;
@@ -192,7 +192,7 @@ final class HouseResidents {
             r.lastZ = spot.pos.z;
             r.worldName = world.getName();
             Ranch.animals().markDirty(r);
-            NPCEntity npc = spawned.second();
+            NPCComponent npc = spawned.second();
             if (npc != null) npc.setLeashPoint(HouseBlocks.door(house));
             String plate = com.hexvane.cozytalesranching.taming.TamingApi.nameplateText(r);
             if (plate != null) store.ensureAndGetComponent(ref, Nameplate.getComponentType()).setText(plate);

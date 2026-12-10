@@ -21,7 +21,7 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.core.util.TargetUtil;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -62,7 +62,7 @@ final class AdminSkinsCommand extends AbstractPlayerCommand {
         int shown = 0;
         for (Ref<EntityStore> e : new ArrayList<>(TargetUtil.getAllEntitiesInSphere(self.getPosition(), radius, store))) {
             if (e == null || !e.isValid()) continue;
-            NPCEntity npc = store.getComponent(e, NPCEntity.getComponentType());
+            NPCComponent npc = store.getComponent(e, NPCComponent.getComponentType());
             ModelComponent mc = store.getComponent(e, ModelComponent.getComponentType());
             if (npc == null || npc.getRoleName() == null || mc == null || mc.getModel() == null) continue;
             if (SpeciesRegistry.byRole(npc.getRoleName()).isEmpty()) continue;

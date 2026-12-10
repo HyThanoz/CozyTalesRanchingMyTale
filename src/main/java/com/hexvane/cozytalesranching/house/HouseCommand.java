@@ -32,7 +32,7 @@ import com.hypixel.hytale.server.core.universe.world.accessor.SectionReader;
 import com.hypixel.hytale.server.core.universe.world.storage.ChunkStore;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.core.util.TargetUtil;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
@@ -231,7 +231,7 @@ public final class HouseCommand extends AbstractCommandCollection {
             RoleMatch bestMatch = null;
             double bestD = Double.MAX_VALUE;
             for (Ref<EntityStore> e : List.copyOf(TargetUtil.getAllEntitiesInSphere(p, HouseRules.ASSIGN_RADIUS, store))) {
-                NPCEntity npc = store.getComponent(e, NPCEntity.getComponentType());
+                NPCComponent npc = store.getComponent(e, NPCComponent.getComponentType());
                 if (npc == null || npc.getRoleName() == null) continue;
                 RoleMatch m = SpeciesRegistry.byRole(npc.getRoleName()).orElse(null);
                 if (m == null || m.kind() == RoleKind.WILD || m.kind() == RoleKind.WILD_BABY) continue;
@@ -270,7 +270,7 @@ public final class HouseCommand extends AbstractCommandCollection {
             r.following = true;
             Ranch.animals().markDirty(r);
             if (match.kind() == RoleKind.ADOPT || match.kind() == RoleKind.ADOPT_BABY) {
-                NPCEntity npc = store.getComponent(entity, NPCEntity.getComponentType());
+                NPCComponent npc = store.getComponent(entity, NPCComponent.getComponentType());
                 String role = match.species().ranchRoleFor(npc != null ? npc.getRoleName() : null, baby);
                 if (!role.isEmpty()) TamingApi.swapRole(entity, role, null, store);
             }

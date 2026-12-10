@@ -132,7 +132,7 @@ public final class HouseBorder {
         SpawnParticleSystem[] packets = new SpawnParticleSystem[a.points().size()];
         for (int i = 0; i < packets.length; i++) {
             Point p = a.points().get(i);
-            packets[i] = new SpawnParticleSystem(p.trough() ? TROUGH_PARTICLE : HABITAT_PARTICLE, new Position(p.x(), p.y(), p.z()),
+            packets[i] = new SpawnParticleSystem(p.trough() ? TROUGH_PARTICLE : HABITAT_PARTICLE, null, new Position(p.x(), p.y(), p.z()),
                 null, 1f, null, 0f);
         }
         player.getPacketHandler().write(packets);
@@ -181,7 +181,7 @@ public final class HouseBorder {
         return groundY(new Column() {
             @Override
             public boolean loaded(int y) {
-                return reader.canHoldY(y) && reader.hasStorageInMemory(bx, y, bz);
+                return reader.hasStorageInMemory(bx, y, bz);
             }
 
             @Override

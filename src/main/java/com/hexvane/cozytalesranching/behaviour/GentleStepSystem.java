@@ -12,7 +12,7 @@ import com.hypixel.hytale.component.dependency.SystemDependency;
 import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.component.system.RefSystem;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.movement.controllers.MotionController;
 import com.hypixel.hytale.server.npc.movement.controllers.MotionControllerBase;
 import com.hypixel.hytale.server.npc.role.Role;
@@ -39,7 +39,7 @@ final class GentleStepSystem extends RefSystem<EntityStore> {
         enabled = on;
     }
 
-    private final ComponentType<EntityStore, NPCEntity> npcType = NPCEntity.getComponentType();
+    private final ComponentType<EntityStore, NPCComponent> npcType = NPCComponent.getComponentType();
     private final Set<Dependency<EntityStore>> dependencies = Set.of(new SystemDependency<>(Order.AFTER, RoleSystems.RoleActivateSystem.class));
 
     @Nonnull
@@ -56,7 +56,7 @@ final class GentleStepSystem extends RefSystem<EntityStore> {
 
     @Override
     public void onEntityAdded(@Nonnull Ref<EntityStore> ref, @Nonnull AddReason reason, @Nonnull Store<EntityStore> store, @Nonnull CommandBuffer<EntityStore> cb) {
-        NPCEntity npc = cb.getComponent(ref, npcType);
+        NPCComponent npc = cb.getComponent(ref, npcType);
         if (!enabled || npc == null || !isRanchRole(npc.getRoleName())) return;
         Role role = npc.getRole();
         if (role == null) return;

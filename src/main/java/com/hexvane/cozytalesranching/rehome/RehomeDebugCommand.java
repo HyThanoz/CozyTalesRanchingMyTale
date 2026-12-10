@@ -20,7 +20,7 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.core.util.TargetUtil;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -114,7 +114,7 @@ public final class RehomeDebugCommand extends AbstractCommandCollection {
                 }
                 Damage damage = new Damage(new Damage.EntitySource(attacker), DamageCause.getAssetMap().getIndex("Physical"), amount);
                 DamageSystems.executeDamage(animal, store, damage);
-                NPCEntity npc = store.getComponent(attacker, NPCEntity.getComponentType());
+                NPCComponent npc = store.getComponent(attacker, NPCComponent.getComponentType());
                 LOG.info("Rehome hurt: " + (npc != null ? npc.getRoleName() : "?") + " hits " + RehomeAnimals.describe(r) + " for " + amount + ", cancelled " + damage.isCancelled());
                 hit++;
             }
@@ -127,7 +127,7 @@ public final class RehomeDebugCommand extends AbstractCommandCollection {
             double bestD = Double.MAX_VALUE;
             for (Ref<EntityStore> e : List.copyOf(TargetUtil.getAllEntitiesInSphere(pos, RADIUS, store))) {
                 if (e.equals(self) || store.getComponent(e, Player.getComponentType()) != null) continue;
-                NPCEntity npc = store.getComponent(e, NPCEntity.getComponentType());
+                NPCComponent npc = store.getComponent(e, NPCComponent.getComponentType());
                 if (npc == null || npc.getRoleName() == null || npc.getRoleName().startsWith("CozyRanch_")) continue;
                 Vector3d p = RehomeAnimals.position(e, store);
                 double d = p == null ? Double.MAX_VALUE : p.distanceSquared(pos);

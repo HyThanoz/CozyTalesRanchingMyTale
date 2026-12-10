@@ -5,7 +5,7 @@ import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.protocol.MovementStates;
 import com.hypixel.hytale.server.core.entity.movement.MovementStatesComponent;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.movement.MotionKind;
 import com.hypixel.hytale.server.npc.movement.controllers.MotionController;
 import com.hypixel.hytale.server.npc.movement.controllers.MotionControllerBase;
@@ -78,7 +78,7 @@ final class WalkSettle {
     static void check(@Nonnull UUID animalId, @Nonnull Ref<EntityStore> animal, @Nonnull Vector3d pos, @Nonnull Store<EntityStore> store) {
         Last before = LAST.put(animalId, new Last(pos.x, pos.z));
         MovementStatesComponent msc = store.getComponent(animal, MovementStatesComponent.getComponentType());
-        NPCEntity npc = store.getComponent(animal, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(animal, NPCComponent.getComponentType());
         if (msc == null || npc == null) return;
         Role role = npc.getRole();
         if (role == null) return;

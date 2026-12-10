@@ -33,7 +33,7 @@ import com.hypixel.hytale.server.core.universe.Universe;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.npc.NPCPlugin;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.spawning.ISpawnableWithModel;
 import com.hypixel.hytale.server.spawning.SpawnTestResult;
 import com.hypixel.hytale.server.spawning.SpawningContext;
@@ -200,14 +200,14 @@ final class WildlifeWorld {
     /** The entity is still the wild visitor we spawned: same role, and nobody has made it a ranch animal. */
     static boolean stillOurs(@Nonnull Ref<EntityStore> ref, @Nonnull Store<EntityStore> store, @Nonnull Visitor v) {
         if (Ranch.animals().byEntity(v.entityUuid).isPresent()) return false;
-        NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
         return npc != null && v.roleId.equals(npc.getRoleName());
     }
 
     /** Points its home far beyond the edge of the ranch; the vanilla leash behaviour walks it there. */
     static void startLeaving(@Nonnull World world, @Nonnull Store<EntityStore> store, @Nonnull Ref<EntityStore> ref, @Nonnull Visitor v, long now) {
         v.leavingSinceMs = now;
-        NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
         HouseRecord house = Ranch.houses().get(v.houseId).orElse(null);
         if (npc != null) {
             double cx = house != null ? house.x + 0.5 : v.x, cz = house != null ? house.z + 0.5 : v.z;
@@ -289,7 +289,7 @@ final class WildlifeWorld {
             if (spawned == null || spawned.first() == null || !spawned.first().isValid()) continue;
             ref = spawned.first();
             at = p.pos;
-            NPCEntity npc = spawned.second();
+            NPCComponent npc = spawned.second();
             if (npc != null) npc.setLeashPoint(new Vector3d(house.doorX, house.doorY, house.doorZ));
             break;
         }

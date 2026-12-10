@@ -1,6 +1,7 @@
 package com.hexvane.cozytalesranching.items;
 
 import com.hypixel.hytale.codec.builder.BuilderCodec;
+import com.hypixel.hytale.server.core.universe.world.storage.ChunkGrid;
 import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.protocol.InteractionState;
@@ -29,8 +30,12 @@ public final class OpenLedgerInteraction extends SimpleBlockInteraction {
 
     @Override
     protected void interactWithBlock(@Nonnull World world, @Nonnull CommandBuffer<EntityStore> commandBuffer, @Nonnull InteractionType type,
-                                     @Nonnull InteractionContext context, @Nullable ItemStack itemInHand, @Nonnull Vector3i targetBlock,
+                                     @Nonnull InteractionContext context, @Nullable ItemStack itemInHand, @Nonnull ChunkGrid chunkGrid, @Nonnull Vector3i targetBlock,
                                      @Nonnull CooldownHandler cooldownHandler) {
+        if (!chunkGrid.isMainChunkGrid()) {
+            context.getState().state = InteractionState.Failed;
+            return;
+        }
         Ref<EntityStore> player = context.getEntity();
         PlayerRef playerRef = player != null ? commandBuffer.getComponent(player, PlayerRef.getComponentType()) : null;
         if (playerRef == null) {
@@ -44,5 +49,5 @@ public final class OpenLedgerInteraction extends SimpleBlockInteraction {
 
     @Override
     protected void simulateInteractWithBlock(@Nonnull InteractionType type, @Nonnull InteractionContext context, @Nullable ItemStack itemInHand,
-                                             @Nonnull World world, @Nonnull Vector3i targetBlock) {}
+                                             @Nonnull World world, @Nonnull ChunkGrid chunkGrid, @Nonnull Vector3i targetBlock) {}
 }

@@ -26,7 +26,7 @@ final class WorldBlockGrid implements TeleportSpotFinder.BlockGrid {
 
     @Override
     public boolean isClear(int x, int y, int z) {
-        if (!reader.canHoldY(y) || !reader.hasStorageInMemory(x, y, z)) return false;
+        if (!reader.hasStorageInMemory(x, y, z)) return false;
         if (reader.getFluidId(x, y, z) != Fluid.EMPTY_ID) return false;
         int id = reader.getBlock(x, y, z);
         if (id == BlockType.EMPTY_ID) return true;

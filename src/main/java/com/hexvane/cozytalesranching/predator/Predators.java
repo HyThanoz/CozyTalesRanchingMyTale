@@ -26,7 +26,7 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.ParticleUtil;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.role.support.MarkedEntitySupport;
 import com.hypixel.hytale.server.npc.role.support.StateSupport;
 import java.util.Optional;
@@ -85,7 +85,7 @@ public final class Predators {
     /** The species of a wild (not ranch, not owned) predator the mod may manage, or null. Any thread with an accessor. */
     @Nullable
     static SpeciesDefinition wildPredator(@Nonnull Ref<EntityStore> ref, @Nonnull ComponentAccessor<EntityStore> accessor) {
-        NPCEntity npc = accessor.getComponent(ref, NPCEntity.getComponentType());
+        NPCComponent npc = accessor.getComponent(ref, NPCComponent.getComponentType());
         if (npc == null || npc.getRoleName() == null) return null;
         RoleMatch m = SpeciesRegistry.byRole(npc.getRoleName()).orElse(null);
         if (m == null || !m.species().Predator) return null;
@@ -126,7 +126,7 @@ public final class Predators {
     static boolean walkTo(@Nonnull Ref<EntityStore> ref, @Nonnull Entry e, @Nonnull ComponentAccessor<EntityStore> accessor) {
         StateSupport states = accessor.getComponent(ref, StateSupport.getComponentType());
         MarkedEntitySupport marked = accessor.getComponent(ref, MarkedEntitySupport.getComponentType());
-        NPCEntity npc = accessor.getComponent(ref, NPCEntity.getComponentType());
+        NPCComponent npc = accessor.getComponent(ref, NPCComponent.getComponentType());
         if (states == null || marked == null || npc == null) return false;
         java.util.List<Vector3d> slots = positionSlots(marked);
         if (slots.isEmpty()) return false;
@@ -190,7 +190,7 @@ public final class Predators {
         }
         book.calm(e.entity, e.speciesId, world.getName(), CalmRules.calmUntil(System.currentTimeMillis(), species));
         settle(ref, store);
-        NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
         if (npc != null) npc.setLeashPoint(new Vector3d(e.bowlX + 0.5, e.bowlY, e.bowlZ + 0.5));
         store.ensureComponent(ref, Interactable.getComponentType());
         for (String clip : EAT_CLIPS) {
@@ -258,7 +258,7 @@ public final class Predators {
     /** The predator's look name (Grizzly Bear, White Wolf), as over its head. */
     @Nonnull
     static Message lookName(@Nonnull Ref<EntityStore> ref, @Nonnull SpeciesDefinition species, @Nonnull ComponentAccessor<EntityStore> store) {
-        NPCEntity npc = ref.isValid() ? store.getComponent(ref, NPCEntity.getComponentType()) : null;
+        NPCComponent npc = ref.isValid() ? store.getComponent(ref, NPCComponent.getComponentType()) : null;
         String look = AnimalNames.key(npc != null ? npc.getRoleName() : null, species);
         return Message.translation(look != null ? look : species.NameKey);
     }

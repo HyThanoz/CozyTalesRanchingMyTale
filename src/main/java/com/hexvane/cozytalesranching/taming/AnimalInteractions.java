@@ -31,7 +31,7 @@ import com.hypixel.hytale.server.core.modules.time.WorldTimeResource;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.util.InventoryHelper;
 import java.util.Optional;
 import java.util.UUID;
@@ -67,7 +67,7 @@ public final class AnimalInteractions {
         @Nonnull ComponentAccessor<EntityStore> accessor
     ) {
         if (!animal.isValid() || !playerEntity.isValid()) return false;
-        NPCEntity npc = accessor.getComponent(animal, NPCEntity.getComponentType());
+        NPCComponent npc = accessor.getComponent(animal, NPCComponent.getComponentType());
         if (npc == null || npc.getRoleName() == null) return false;
         String roleId = npc.getRoleName();
         Optional<RoleMatch> match = SpeciesRegistry.byRole(roleId);
@@ -121,7 +121,7 @@ public final class AnimalInteractions {
     /** The wild animal's look name (Raven, Frost Snail), as over its head. */
     @Nonnull
     private static Message lookName(@Nonnull Use use, @Nonnull Ref<EntityStore> animal, @Nonnull ComponentAccessor<EntityStore> accessor) {
-        NPCEntity npc = animal.isValid() ? accessor.getComponent(animal, NPCEntity.getComponentType()) : null;
+        NPCComponent npc = animal.isValid() ? accessor.getComponent(animal, NPCComponent.getComponentType()) : null;
         return AnimalControl.lookName(npc != null ? npc.getRoleName() : null, use.species);
     }
 
@@ -188,7 +188,7 @@ public final class AnimalInteractions {
     /** The wild animal trusts the player now: record, ranch role in Follow, events, cheer, name page. World thread. */
     private static void befriendNow(@Nonnull Use use, @Nonnull Ref<EntityStore> animal, @Nonnull Store<EntityStore> store) {
         Message animalName = lookName(use, animal, store);
-        NPCEntity npc = store.getComponent(animal, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(animal, NPCComponent.getComponentType());
         if (npc == null || npc.getRoleName() == null) return;
         Optional<String> ranchRole = AnimalControl.ranchRole(use.species, npc.getRoleName(), use.baby());
         if (ranchRole.isEmpty()) return;
@@ -228,9 +228,9 @@ public final class AnimalInteractions {
         if (pt == null) return null;
         Vector3d p = pt.getPosition();
         Object[] best = {null, null, Double.MAX_VALUE};
-        store.forEachChunk(NPCEntity.getComponentType(), (chunk, buffer) -> {
+        store.forEachChunk(NPCComponent.getComponentType(), (chunk, buffer) -> {
             for (int i = 0; i < chunk.size(); i++) {
-                NPCEntity npc = chunk.getComponent(i, NPCEntity.getComponentType());
+                NPCComponent npc = chunk.getComponent(i, NPCComponent.getComponentType());
                 TransformComponent t = chunk.getComponent(i, TransformComponent.getComponentType());
                 UUIDComponent id = chunk.getComponent(i, UUIDComponent.getComponentType());
                 if (npc == null || t == null || id == null || npc.getRoleName() == null) continue;
@@ -266,9 +266,9 @@ public final class AnimalInteractions {
         if (pt == null) return null;
         Vector3d p = pt.getPosition();
         Object[] best = {null, null, Double.MAX_VALUE};
-        store.forEachChunk(NPCEntity.getComponentType(), (chunk, buffer) -> {
+        store.forEachChunk(NPCComponent.getComponentType(), (chunk, buffer) -> {
             for (int i = 0; i < chunk.size(); i++) {
-                NPCEntity npc = chunk.getComponent(i, NPCEntity.getComponentType());
+                NPCComponent npc = chunk.getComponent(i, NPCComponent.getComponentType());
                 TransformComponent t = chunk.getComponent(i, TransformComponent.getComponentType());
                 UUIDComponent id = chunk.getComponent(i, UUIDComponent.getComponentType());
                 if (npc == null || t == null || id == null || npc.getRoleName() == null) continue;
