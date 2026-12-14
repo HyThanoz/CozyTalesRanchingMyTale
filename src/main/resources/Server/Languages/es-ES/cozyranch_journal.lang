@@ -1,5 +1,5 @@
 items.journal.name=Diario del ranchero
-items.journal.description=Notas sobre cada animal que conoces y los momentos que vale la pena guardar.
+items.journal.description=Notas sobre cada animal que conoces y los momentos que vale la pena guardar. Colócalo y pulsa F para leerlo, o usa /ranch journal.
 
 unknown=???
 

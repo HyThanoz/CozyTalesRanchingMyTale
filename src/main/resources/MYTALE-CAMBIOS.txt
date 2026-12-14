@@ -6,6 +6,11 @@ This is a modified version by MyTale (mytale.es). The changes are listed below.
 CozyTalesRanching, de Hexvane (Cozy Tales: Ranching), CC BY 4.0.
 Version modificada por MyTale (mytale.es). Cambios respecto del original 0.7.0:
 
+0.7.0-3
+- Diario del ranchero. Ahora se puede colocar en el suelo o sobre una mesa, como las notas del juego. Con el
+  clic derecho se coloca y con F se lee (cada jugador ve su propio diario). En la mano se abre con /ranch journal
+  o con el boton Diario del libro de cuentas.
+
 0.7.0-2
 - Casas. De dia los residentes solo salen si hay un jugador a ResidentsOutRadius bloques de la puerta (96 por
   defecto, 0 lo apaga). Si no queda nadie a esa distancia mas 16 durante ResidentsInAfterSeconds (120), vuelven

@@ -56,16 +56,8 @@
     ]
   },
   "Interactions": {
-    "Secondary": {
-      "Interactions": [
-        {
-          "Type": "OpenCustomUI",
-          "Page": {
-            "Id": "CozyRanchJournal"
-          }
-        }
-      ]
-    }
+    "Primary": "Block_Primary",
+    "Secondary": "Block_Secondary"
   },
   "Tags": {
     "Type": [
@@ -74,5 +66,47 @@
   },
   "MaxStack": 1,
   "DropOnDeath": false,
-  "ItemSoundSetId": "ISS_Weapons_Books"
+  "ItemSoundSetId": "ISS_Weapons_Books",
+  "BlockType": {
+    "Material": "Solid",
+    "DrawType": "Model",
+    "CustomModel": "Blocks/CozyRanch/Decor/Journal.blockymodel",
+    "CustomModelTexture": [
+      {
+        "Texture": "Items/CozyRanch/Journal/Journal_Texture.png",
+        "Weight": 1
+      }
+    ],
+    "Opacity": "Transparent",
+    "HitboxType": "Book",
+    "VariantRotation": "NESW",
+    "InteractionHint": "server.interactionHints.read",
+    "Interactions": {
+      "Use": {
+        "Interactions": [
+          {
+            "Type": "OpenCustomUI",
+            "Page": {
+              "Id": "CozyRanchJournal"
+            }
+          }
+        ]
+      }
+    },
+    "Gathering": {
+      "Soft": {
+        "ItemId": "CozyRanch_Journal"
+      }
+    },
+    "BlockParticleSetId": "Dust",
+    "BlockSoundSetId": "Cloth",
+    "PhysicalMaterialId": "Cloth",
+    "Support": {
+      "Down": [
+        {
+          "FaceType": "Full"
+        }
+      ]
+    }
+  }
 }
