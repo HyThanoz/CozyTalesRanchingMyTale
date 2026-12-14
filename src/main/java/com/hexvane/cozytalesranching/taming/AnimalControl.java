@@ -16,7 +16,7 @@ import com.hypixel.hytale.server.core.modules.entity.component.TransformComponen
 import com.hypixel.hytale.server.core.universe.world.ParticleUtil;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.npc.NPCPlugin;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.role.support.MarkedEntitySupport;
 import com.hypixel.hytale.server.npc.role.support.StateSupport;
 import com.hypixel.hytale.server.npc.systems.RoleChangeSystem;
@@ -65,7 +65,7 @@ final class AnimalControl {
      * makes any other animal stand where it is. Only for our ranch roles; others ignore states.
      */
     static void applyFollow(@Nonnull Ref<EntityStore> animal, @Nonnull AnimalRecord record, @Nullable Ref<EntityStore> owner, @Nonnull Store<EntityStore> store) {
-        NPCEntity npc = store.getComponent(animal, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(animal, NPCComponent.getComponentType());
         StateSupport states = store.getComponent(animal, StateSupport.getComponentType());
         if (npc == null || states == null || npc.getRole() == null || npc.getRole().isRoleChangeRequested()) return;
         MarkedEntitySupport marked = store.getComponent(animal, MarkedEntitySupport.getComponentType());
@@ -119,7 +119,7 @@ final class AnimalControl {
 
     /** Asks the engine to swap the animal's role next tick, keeping its UUID and components (its ref changes). */
     static boolean swapRole(@Nonnull Ref<EntityStore> animal, @Nonnull String roleId, @Nullable String state, @Nonnull Store<EntityStore> store) {
-        NPCEntity npc = store.getComponent(animal, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(animal, NPCComponent.getComponentType());
         if (npc == null || npc.getRole() == null) return false;
         if (roleId.equals(npc.getRoleName())) return true;
         if (npc.getRole().isRoleChangeRequested()) return false;
@@ -152,7 +152,7 @@ final class AnimalControl {
 
     @Nullable
     static String roleName(@Nonnull Ref<EntityStore> animal, @Nonnull Store<EntityStore> store) {
-        NPCEntity npc = store.getComponent(animal, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(animal, NPCComponent.getComponentType());
         return npc == null ? null : npc.getRoleName();
     }
 }

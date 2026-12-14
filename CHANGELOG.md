@@ -2,6 +2,12 @@
 
 All notable changes to Cozy Tales: Ranching are documented in this file.
 
+## [0.7.0] - 12/10/2026
+
+### Changed
+
+- **Needs Hytale 0.8:** this version runs on Hytale 0.8.0 and later 0.8 updates. It no longer runs on 0.7. Ranch blocks such as houses and troughs only work in the world itself, not on moving grids.
+
 ## [0.6.4] - 11/9/2026
 
 ### Added

@@ -14,7 +14,7 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.core.util.TargetUtil;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.role.support.MarkedEntitySupport;
 import com.hypixel.hytale.server.npc.role.support.StateSupport;
 import java.util.ArrayList;
@@ -97,7 +97,7 @@ final class RehomeAnimals {
 
     /** Stops a loaded animal following anyone: no target, home where it stands, the Stay state on our ranch roles. */
     static void stopFollowing(@Nonnull Ref<EntityStore> animal, @Nonnull Store<EntityStore> store) {
-        NPCEntity npc = store.getComponent(animal, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(animal, NPCComponent.getComponentType());
         if (npc == null || npc.getRole() == null || npc.getRole().isRoleChangeRequested()) return;
         MarkedEntitySupport marked = store.getComponent(animal, MarkedEntitySupport.getComponentType());
         if (marked != null) marked.setMarkedEntity(MarkedEntitySupport.DEFAULT_TARGET_SLOT, null);

@@ -1,6 +1,8 @@
 package com.hexvane.cozytalesranching.predator;
 
 import com.hexvane.cozytalesranching.RanchPermissions;
+import com.hypixel.hytale.protocol.InteractionState;
+import com.hypixel.hytale.server.core.universe.world.storage.ChunkGrid;
 import com.hexvane.cozytalesranching.RanchSounds;
 import com.hexvane.cozytalesranching.prefs.RanchChat;
 import com.hexvane.cozytalesranching.species.SpeciesDefinition;
@@ -40,8 +42,12 @@ public final class BaitBowlInteraction extends SimpleBlockInteraction {
 
     @Override
     protected void interactWithBlock(@Nonnull World world, @Nonnull CommandBuffer<EntityStore> commandBuffer, @Nonnull InteractionType type,
-                                     @Nonnull InteractionContext context, @Nullable ItemStack itemInHand, @Nonnull Vector3i targetBlock,
+                                     @Nonnull InteractionContext context, @Nullable ItemStack itemInHand, @Nonnull ChunkGrid chunkGrid, @Nonnull Vector3i targetBlock,
                                      @Nonnull CooldownHandler cooldownHandler) {
+        if (!chunkGrid.isMainChunkGrid()) {
+            context.getState().state = InteractionState.Failed;
+            return;
+        }
         Ref<EntityStore> player = context.getEntity();
         PlayerRef playerRef = commandBuffer.getComponent(player, PlayerRef.getComponentType());
         if (playerRef == null) return;
@@ -53,7 +59,7 @@ public final class BaitBowlInteraction extends SimpleBlockInteraction {
     }
 
     @Override
-    protected void simulateInteractWithBlock(@Nonnull InteractionType type, @Nonnull InteractionContext context, @Nullable ItemStack itemInHand, @Nonnull World world, @Nonnull Vector3i targetBlock) {}
+    protected void simulateInteractWithBlock(@Nonnull InteractionType type, @Nonnull InteractionContext context, @Nullable ItemStack itemInHand, @Nonnull World world, @Nonnull ChunkGrid chunkGrid, @Nonnull Vector3i targetBlock) {}
 
     /**
      * World thread. {@code free} is the admin test path: the item is not taken from the hand.

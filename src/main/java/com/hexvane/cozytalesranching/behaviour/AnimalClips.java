@@ -1,15 +1,15 @@
 package com.hexvane.cozytalesranching.behaviour;
 
+import com.hexvane.cozytalesranching.RanchScheduler;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.protocol.AnimationSlot;
-import com.hypixel.hytale.server.core.HytaleServer;
 import com.hypixel.hytale.server.core.asset.type.model.config.Model;
 import com.hypixel.hytale.server.core.modules.entity.component.ActiveAnimationComponent;
 import com.hypixel.hytale.server.core.modules.entity.component.ModelComponent;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import java.util.Map;
 import java.util.UUID;
@@ -50,7 +50,7 @@ public final class AnimalClips {
 
     /** Plays the clip (restarting it) until {@link #stop}. False if the model lacks it. World thread. */
     public static boolean play(@Nonnull Store<EntityStore> store, @Nonnull Ref<EntityStore> ref, @Nonnull String clip) {
-        NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
         if (npc == null || !has(store, ref, clip)) return false;
         npc.playAnimation(ref, AnimationSlot.Status, clip, true, store);
         return true;
@@ -65,7 +65,7 @@ public final class AnimalClips {
         UUID uuid = id != null ? id.getUuid() : null;
         Timed timed = new Timed(clip, System.currentTimeMillis() + ms + 1000);
         if (uuid != null) TIMED.put(uuid, timed);
-        HytaleServer.SCHEDULED_EXECUTOR.schedule(() -> {
+        RanchScheduler.schedule(() -> {
             if (!world.isAlive()) return;
             world.execute(() -> {
                 if (uuid != null) TIMED.remove(uuid, timed);
@@ -119,7 +119,7 @@ public final class AnimalClips {
 
     /** Runs {@code then} on the animal's new entity once its pending role swap has applied. False if none is pending. */
     private static boolean afterSwap(@Nonnull Store<EntityStore> store, @Nonnull Ref<EntityStore> ref, @Nonnull java.util.function.BiConsumer<Store<EntityStore>, Ref<EntityStore>> then) {
-        NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
         UUIDComponent id = store.getComponent(ref, UUIDComponent.getComponentType());
         if (npc == null || npc.getRole() == null || !npc.getRole().isRoleChangeRequested() || id == null) return false;
         lookForSwapped(store.getExternalData().getWorld(), id.getUuid(), ref, then, SWAP_POLL_TRIES);
@@ -128,13 +128,13 @@ public final class AnimalClips {
 
     private static void lookForSwapped(@Nonnull World world, @Nonnull UUID uuid, @Nonnull Ref<EntityStore> before,
                                        @Nonnull java.util.function.BiConsumer<Store<EntityStore>, Ref<EntityStore>> then, int triesLeft) {
-        HytaleServer.SCHEDULED_EXECUTOR.schedule(() -> {
+        RanchScheduler.schedule(() -> {
             if (!world.isAlive()) return;
             world.execute(() -> {
                 Ref<EntityStore> now = world.getEntityStore().getRefFromUUID(uuid);
                 boolean found = now != null && now.isValid();
                 Store<EntityStore> s = world.getEntityStore().getStore();
-                NPCEntity npc = found ? s.getComponent(now, NPCEntity.getComponentType()) : null;
+                NPCComponent npc = found ? s.getComponent(now, NPCComponent.getComponentType()) : null;
                 boolean requested = npc == null || npc.getRole() == null || npc.getRole().isRoleChangeRequested();
                 switch (swapStep(found && npc != null, before.equals(now), requested, triesLeft)) {
                     case PLAY -> then.accept(s, now);
@@ -168,7 +168,7 @@ public final class AnimalClips {
 
     /** Clears the slot, back to the walk and idle clips. World thread. */
     public static void stop(@Nonnull Store<EntityStore> store, @Nonnull Ref<EntityStore> ref) {
-        NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
         if (npc != null && current(store, ref) != null) npc.playAnimation(ref, AnimationSlot.Status, null, true, store);
     }
 

@@ -25,7 +25,7 @@ import com.hexvane.cozytalesranching.behaviour.AnimalClips;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -141,7 +141,7 @@ final class BreedingService implements HouseDayHooks.Hook {
         if (parent.entityUuid == null) return null;
         Ref<EntityStore> ref = world.getEntityStore().getRefFromUUID(parent.entityUuid);
         if (ref == null || !ref.isValid()) return null;
-        NPCEntity npc = world.getEntityStore().getStore().getComponent(ref, NPCEntity.getComponentType());
+        NPCComponent npc = world.getEntityStore().getStore().getComponent(ref, NPCComponent.getComponentType());
         return npc == null ? null : npc.getRoleName();
     }
 
@@ -248,7 +248,7 @@ final class BreedingService implements HouseDayHooks.Hook {
             if (r.entityUuid == null) return GrowResult.NOT_LOADED;
             Ref<EntityStore> ref = world.getEntityStore().getRefFromUUID(r.entityUuid);
             if (ref == null || !ref.isValid()) return GrowResult.NOT_LOADED;
-            NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+            NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
             String current = npc == null ? null : npc.getRoleName();
             boolean ours = current != null && SpeciesRegistry.byRole(current)
                 .map(m -> m.species() == species && (m.kind() == RoleKind.RANCH || m.kind() == RoleKind.RANCH_BABY))

@@ -1,6 +1,7 @@
 package com.hexvane.cozytalesranching.items;
 
 import com.hypixel.hytale.builtin.adventure.farming.states.TilledSoilBlock;
+import com.hypixel.hytale.server.core.universe.world.storage.ChunkGrid;
 import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
@@ -66,9 +67,13 @@ public final class GuanoSpreadInteraction extends SimpleBlockInteraction {
         @Nonnull InteractionType type,
         @Nonnull InteractionContext context,
         @Nullable ItemStack itemInHand,
-        @Nonnull Vector3i targetBlock,
+        @Nonnull ChunkGrid chunkGrid, @Nonnull Vector3i targetBlock,
         @Nonnull CooldownHandler cooldownHandler
     ) {
+        if (!chunkGrid.isMainChunkGrid()) {
+            context.getState().state = InteractionState.Failed;
+            return;
+        }
         int fertilised = 0;
         for (int[] d : GuanoRules.offsets(radius)) {
             int x = targetBlock.x + d[0];
@@ -87,7 +92,7 @@ public final class GuanoSpreadInteraction extends SimpleBlockInteraction {
     }
 
     @Override
-    protected void simulateInteractWithBlock(@Nonnull InteractionType type, @Nonnull InteractionContext context, @Nullable ItemStack itemInHand, @Nonnull World world, @Nonnull Vector3i targetBlock) {}
+    protected void simulateInteractWithBlock(@Nonnull InteractionType type, @Nonnull InteractionContext context, @Nullable ItemStack itemInHand, @Nonnull World world, @Nonnull ChunkGrid chunkGrid, @Nonnull Vector3i targetBlock) {}
 
     private enum Soil { NONE, ALREADY, FERTILISED }
 

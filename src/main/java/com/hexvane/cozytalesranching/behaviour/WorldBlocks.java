@@ -32,7 +32,7 @@ final class WorldBlocks {
     }
 
     boolean loaded(int x, int y, int z) {
-        return reader.canHoldY(y) && reader.hasStorageInMemory(x, y, z);
+        return reader.hasStorageInMemory(x, y, z);
     }
 
     /** Base block id (no state, no {@code *}) or null for empty, unknown or unloaded. */

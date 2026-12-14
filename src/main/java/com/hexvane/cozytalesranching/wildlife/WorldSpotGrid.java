@@ -22,7 +22,7 @@ final class WorldSpotGrid implements SpotRules.Grid {
 
     @Override
     public boolean loaded(int x, int y, int z) {
-        return reader.canHoldY(y) && reader.hasStorageInMemory(x, y, z);
+        return reader.hasStorageInMemory(x, y, z);
     }
 
     @Override

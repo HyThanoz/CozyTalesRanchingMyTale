@@ -17,7 +17,7 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.core.util.TargetUtil;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.ArrayList;
 import java.util.List;
 import javax.annotation.Nonnull;
@@ -52,7 +52,7 @@ final class AdminRelinkCommand extends AbstractPlayerCommand {
         int relinked = 0;
         for (Ref<EntityStore> e : new ArrayList<>(TargetUtil.getAllEntitiesInSphere(here, radius, store))) {
             if (e == null || !e.isValid() || store.getComponent(e, markerType) != null) continue;
-            NPCEntity npc = store.getComponent(e, NPCEntity.getComponentType());
+            NPCComponent npc = store.getComponent(e, NPCComponent.getComponentType());
             UUIDComponent uuid = store.getComponent(e, UUIDComponent.getComponentType());
             TransformComponent t = store.getComponent(e, TransformComponent.getComponentType());
             if (npc == null || npc.getRoleName() == null || uuid == null || t == null) continue;

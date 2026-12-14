@@ -15,7 +15,7 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.npc.blackboard.Blackboard;
 import com.hypixel.hytale.server.npc.blackboard.view.attitude.AttitudeView;
 import com.hypixel.hytale.server.npc.blackboard.view.attitude.IAttitudeProvider;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
@@ -62,7 +62,7 @@ final class PredatorAttitude extends StoreSystem<EntityStore> {
 
     static boolean isPlayerOrRanchAnimal(@Nonnull Ref<EntityStore> target, @Nonnull ComponentAccessor<EntityStore> accessor) {
         if (accessor.getComponent(target, Player.getComponentType()) != null) return true;
-        NPCEntity npc = accessor.getComponent(target, NPCEntity.getComponentType());
+        NPCComponent npc = accessor.getComponent(target, NPCComponent.getComponentType());
         return npc != null && npc.getRoleName() != null && SpeciesRegistry.byRole(npc.getRoleName()).isPresent();
     }
 }

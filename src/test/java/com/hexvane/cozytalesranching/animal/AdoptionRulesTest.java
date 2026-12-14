@@ -48,7 +48,7 @@ class AdoptionRulesTest {
         assertTrue(CompatGuard.isIgnoredClassName(ignored, "endgame.plugin.components.PetOwnerComponent"));
         assertTrue(CompatGuard.isIgnoredClassName(ignored, "com.danbagh.dungeonframework.features.mounts.SummonedMountComponent"));
         assertTrue(CompatGuard.isIgnoredClassName(Set.of("PetOwnerComponent"), "some.other.mod.PetOwnerComponent"), "simple names match any package");
-        assertFalse(CompatGuard.isIgnoredClassName(ignored, "com.hypixel.hytale.server.npc.entities.NPCEntity"));
+        assertFalse(CompatGuard.isIgnoredClassName(ignored, "com.hypixel.hytale.server.npc.components.NPCComponent"));
     }
 
     @Test

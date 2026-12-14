@@ -16,7 +16,7 @@ import com.hypixel.hytale.server.core.modules.entity.teleport.Teleport;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
@@ -158,7 +158,7 @@ final class FollowSystem extends TickingSystem<EntityStore> {
     }
 
     private static boolean isRanchRole(@Nonnull Ref<EntityStore> animal, @Nonnull Store<EntityStore> store) {
-        NPCEntity npc = store.getComponent(animal, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(animal, NPCComponent.getComponentType());
         if (npc == null || npc.getRoleName() == null) return false;
         return SpeciesRegistry.byRole(npc.getRoleName())
             .map(m -> m.kind() == RoleKind.RANCH || m.kind() == RoleKind.RANCH_BABY)

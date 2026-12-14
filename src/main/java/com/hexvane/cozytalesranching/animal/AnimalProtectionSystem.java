@@ -17,7 +17,7 @@ import com.hypixel.hytale.server.core.modules.entity.damage.Damage;
 import com.hypixel.hytale.server.core.modules.entity.damage.DamageEventSystem;
 import com.hypixel.hytale.server.core.modules.entity.damage.DamageModule;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -44,7 +44,7 @@ final class AnimalProtectionSystem extends DamageEventSystem {
     private final PersistentAnimalRegistry registry;
     private final ComponentType<EntityStore, AnimalMarker> markerType;
     private final ComponentType<EntityStore, UUIDComponent> uuidType = UUIDComponent.getComponentType();
-    private final ComponentType<EntityStore, NPCEntity> npcType = NPCEntity.getComponentType();
+    private final ComponentType<EntityStore, NPCComponent> npcType = NPCComponent.getComponentType();
     private final Query<EntityStore> query;
 
     AnimalProtectionSystem(@Nonnull PersistentAnimalRegistry registry, @Nonnull ComponentType<EntityStore, AnimalMarker> markerType) {
@@ -74,7 +74,7 @@ final class AnimalProtectionSystem extends DamageEventSystem {
         if (!players && !mobs) return;
         AnimalMarker marker = chunk.getComponent(index, markerType);
         UUIDComponent uuid = chunk.getComponent(index, uuidType);
-        NPCEntity npc = chunk.getComponent(index, npcType);
+        NPCComponent npc = chunk.getComponent(index, npcType);
         if (marker == null || marker.animalId() == null || uuid == null || npc == null || npc.getRoleName() == null) return;
         AnimalRecord r = registry.store().get(marker.animalId());
         if (r == null || r.ownerId == null || !registry.isCurrent(r.animalId, uuid.getUuid(), marker.generation())) return;
@@ -107,7 +107,7 @@ final class AnimalProtectionSystem extends DamageEventSystem {
         Long last = logged.get(r.animalId);
         if (last != null && now - last < MOB_LOG_INTERVAL_MS) return;
         logged.put(r.animalId, now);
-        NPCEntity npc = attacker == null ? null : cb.getComponent(attacker, NPCEntity.getComponentType());
+        NPCComponent npc = attacker == null ? null : cb.getComponent(attacker, NPCComponent.getComponentType());
         String who = attacker == null ? "an attacker that is gone" : npc != null && npc.getRoleName() != null ? npc.getRoleName() : "a creature";
         LOG.info("Blocked " + amount + " damage from " + who + " to owned " + r.speciesId + " " + r.animalId + " (hostile-mob protection)");
     }

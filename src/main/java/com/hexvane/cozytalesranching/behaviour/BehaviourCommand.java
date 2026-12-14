@@ -67,7 +67,7 @@ public final class BehaviourCommand extends AbstractCommandCollection {
             Ref<EntityStore> best = null;
             double bestD = 16 * 16;
             for (Ref<EntityStore> e : java.util.List.copyOf(com.hypixel.hytale.server.core.util.TargetUtil.getAllEntitiesInSphere(from, 16, store))) {
-                com.hypixel.hytale.server.npc.entities.NPCEntity npc = store.getComponent(e, com.hypixel.hytale.server.npc.entities.NPCEntity.getComponentType());
+                com.hypixel.hytale.server.npc.components.NPCComponent npc = store.getComponent(e, com.hypixel.hytale.server.npc.components.NPCComponent.getComponentType());
                 if (npc == null || npc.getRoleName() == null || com.hexvane.cozytalesranching.species.SpeciesRegistry.byRole(npc.getRoleName()).isEmpty()) continue;
                 double d = BehaviourPlanner.position(store, e).distanceSquared(from);
                 if (d < bestD) {
@@ -77,7 +77,7 @@ public final class BehaviourCommand extends AbstractCommandCollection {
             }
             String clip = context.get(clipArg);
             boolean played = best != null && AnimalClips.play(store, best, clip);
-            String role = best == null ? "-" : store.getComponent(best, com.hypixel.hytale.server.npc.entities.NPCEntity.getComponentType()).getRoleName();
+            String role = best == null ? "-" : store.getComponent(best, com.hypixel.hytale.server.npc.components.NPCComponent.getComponentType()).getRoleName();
             LOG.info("Behaviour clip: " + clip + " on " + role + " played " + played);
             player.sendMessage(Message.translation(played ? "cozyranch_behaviour.clip.done" : "cozyranch_behaviour.clip.failed").param("clip", clip).param("role", role));
         }
@@ -194,7 +194,7 @@ public final class BehaviourCommand extends AbstractCommandCollection {
         private static void location(@Nonnull PlayerRef player, @Nonnull Store<EntityStore> store, @Nonnull Ref<EntityStore> me, @Nonnull Ref<EntityStore> animal) {
             Vector3d p = BehaviourPlanner.position(store, animal);
             Vector3d mine = BehaviourPlanner.position(store, me);
-            com.hypixel.hytale.server.npc.entities.NPCEntity npc = store.getComponent(animal, com.hypixel.hytale.server.npc.entities.NPCEntity.getComponentType());
+            com.hypixel.hytale.server.npc.components.NPCComponent npc = store.getComponent(animal, com.hypixel.hytale.server.npc.components.NPCComponent.getComponentType());
             Vector3d leash = npc != null ? npc.getLeashPoint() : new Vector3d();
             com.hypixel.hytale.server.npc.role.support.MarkedEntitySupport marked = store.getComponent(animal,
                 com.hypixel.hytale.server.npc.role.support.MarkedEntitySupport.getComponentType());

@@ -28,7 +28,7 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.core.util.TargetUtil;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.util.InventoryHelper;
 import java.util.UUID;
 import javax.annotation.Nonnull;
@@ -66,7 +66,7 @@ public final class GiveFeedInteraction extends SimpleInstantInteraction {
             return;
         }
         Ref<EntityStore> target = TargetUtil.getTargetEntity(player, REACH, buffer);
-        NPCEntity npc = target == null || !target.isValid() ? null : buffer.getComponent(target, NPCEntity.getComponentType());
+        NPCComponent npc = target == null || !target.isValid() ? null : buffer.getComponent(target, NPCComponent.getComponentType());
         String role = npc == null ? null : npc.getRoleName();
         if (role == null || SpeciesRegistry.byRole(role).isEmpty() || !CompatGuard.isManageable(target, buffer, role)) {
             context.getState().state = InteractionState.Failed;

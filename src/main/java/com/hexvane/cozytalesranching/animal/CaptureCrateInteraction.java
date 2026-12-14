@@ -1,6 +1,7 @@
 package com.hexvane.cozytalesranching.animal;
 
 import com.hypixel.hytale.builtin.adventure.farming.interactions.UseCaptureCrateInteraction;
+import com.hypixel.hytale.server.core.universe.world.storage.ChunkGrid;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.ComponentType;
@@ -81,10 +82,14 @@ final class CaptureCrateInteraction extends UseCaptureCrateInteraction {
 
     @Override
     protected void interactWithBlock(@Nonnull World world, @Nonnull CommandBuffer<EntityStore> commandBuffer, @Nonnull InteractionType type, @Nonnull InteractionContext context,
-                                     @Nullable ItemStack itemInHand, @Nonnull Vector3i targetBlock, @Nonnull CooldownHandler cooldownHandler) {
+                                     @Nullable ItemStack itemInHand, @Nonnull ChunkGrid chunkGrid, @Nonnull Vector3i targetBlock, @Nonnull CooldownHandler cooldownHandler) {
+        if (!chunkGrid.isMainChunkGrid()) {
+            context.getState().state = InteractionState.Failed;
+            return;
+        }
         ItemStack held = context.getHeldItem();
         if (held == null || held.getFromMetadataOrNull(CrateMetadata.KEY, CrateMetadata.CODEC) == null) {
-            super.interactWithBlock(world, commandBuffer, type, context, itemInHand, targetBlock, cooldownHandler);
+            super.interactWithBlock(world, commandBuffer, type, context, itemInHand, chunkGrid, targetBlock, cooldownHandler);
             return;
         }
         Ref<EntityStore> ref = context.getEntity();

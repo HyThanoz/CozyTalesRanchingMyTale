@@ -207,10 +207,10 @@ public final class AnimalSkins {
             SkinRules.Piece p = result.pieces().get(i);
             attachments[i] = new ModelAttachment(p.model(), p.texture(), p.gradientSet(), p.gradientId(), 1.0);
         }
-        return new Model(current.getModelAssetId(), current.getScale(), new LinkedHashMap<>(result.ids()), attachments, current.getBoundingBox(),
+        return new Model(current.getModelAssetId(), current.getScale(), new LinkedHashMap<>(result.ids()), current.getConditionalAttachmentIds(), attachments, current.getBoundingBox(),
             current.getModel(), current.getTexture(), current.getGradientSet(), current.getGradientId(), current.getEyeHeight(),
             current.getCrouchOffset(), current.getSittingOffset(), current.getSleepingOffset(), current.getAnimationSetMap(),
-            current.getCamera(), current.getLight(), current.getParticles(), current.getTrails(), current.getPhysicsValues(),
+            current.getCamera(), current.getLight(), current.getParticles(), current.getTrails(), current.getBlockCollisionEffects(), current.getPhysicsValues(),
             current.getDetailBoxes(), current.getPhobia(), current.getPhobiaModelAssetId());
     }
 

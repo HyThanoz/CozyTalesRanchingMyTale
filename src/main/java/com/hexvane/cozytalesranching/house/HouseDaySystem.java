@@ -14,7 +14,7 @@ import com.hypixel.hytale.server.core.modules.time.WorldTimeResource;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.accessor.SectionReader;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.role.support.StateSupport;
 import java.util.List;
 import java.util.Map;
@@ -169,7 +169,7 @@ final class HouseDaySystem extends TickingSystem<EntityStore> {
 
     /** Idle wanders around the door; a resident beyond the home range walks back, then idles again halfway in. Stay is the player's order and is left alone. */
     private static void keepInRange(@Nonnull Store<EntityStore> store, @Nonnull Ref<EntityStore> ref, @Nonnull HouseRecord house, @Nonnull AnimalRecord r, double range) {
-        NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
         HouseResidents.rememberRole(r.animalId, npc);
         if (!HouseResidents.hasHomeStates(npc)) return;
         StateSupport states = store.getComponent(ref, StateSupport.getComponentType());
@@ -221,7 +221,7 @@ final class HouseDaySystem extends TickingSystem<EntityStore> {
             HouseResidents.debug("Ranch animal " + r.animalId + " went into house " + house.houseId + " while unloaded");
             return true;
         }
-        NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
         TransformComponent t = store.getComponent(ref, TransformComponent.getComponentType());
         if (npc == null || t == null) return false;
         HouseResidents.rememberRole(r.animalId, npc);

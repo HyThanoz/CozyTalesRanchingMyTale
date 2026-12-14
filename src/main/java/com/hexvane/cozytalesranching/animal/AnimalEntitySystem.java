@@ -23,7 +23,7 @@ import com.hypixel.hytale.server.core.entity.nameplate.Nameplate;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.logging.Logger;
@@ -46,7 +46,7 @@ final class AnimalEntitySystem extends RefSystem<EntityStore> {
 
     private final PersistentAnimalRegistry registry;
     private final ComponentType<EntityStore, AnimalMarker> markerType;
-    private final ComponentType<EntityStore, NPCEntity> npcType = NPCEntity.getComponentType();
+    private final ComponentType<EntityStore, NPCComponent> npcType = NPCComponent.getComponentType();
     private final ComponentType<EntityStore, UUIDComponent> uuidType = UUIDComponent.getComponentType();
     private final ComponentType<EntityStore, TransformComponent> transformType = TransformComponent.getComponentType();
 
@@ -63,7 +63,7 @@ final class AnimalEntitySystem extends RefSystem<EntityStore> {
 
     @Override
     public void onEntityAdded(@Nonnull Ref<EntityStore> ref, @Nonnull AddReason reason, @Nonnull Store<EntityStore> store, @Nonnull CommandBuffer<EntityStore> cb) {
-        NPCEntity npc = cb.getComponent(ref, npcType);
+        NPCComponent npc = cb.getComponent(ref, npcType);
         if (npc == null) return;
         String role = npc.getRoleName();
         if (role == null) return;

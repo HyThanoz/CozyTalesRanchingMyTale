@@ -34,7 +34,7 @@ final class PoopBlocks {
     }
 
     boolean loaded(int x, int y, int z) {
-        return reader.canHoldY(y) && reader.hasStorageInMemory(x, y, z);
+        return reader.hasStorageInMemory(x, y, z);
     }
 
     @Nullable

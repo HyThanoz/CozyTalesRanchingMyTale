@@ -21,7 +21,7 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.Universe;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.metadata.CapturedNPCMetadata;
 import com.hypixel.hytale.server.npc.role.Role;
 import java.util.ArrayList;
@@ -69,7 +69,7 @@ final class CrateService {
         if (registry == null) return false;
         CapturedNPCMetadata captured = new CapturedNPCMetadata();
         captured.setFullItemIcon(fullIcon);
-        NPCEntity npc = accessor.getComponent(target, NPCEntity.getComponentType());
+        NPCComponent npc = accessor.getComponent(target, NPCComponent.getComponentType());
         Role role = npc == null ? null : npc.getRole();
         ModelAsset look = role == null ? null : ModelAsset.getAssetMap().getAsset(role.getAppearanceName());
         if (look != null && look.getIcon() != null) {

@@ -4,7 +4,13 @@ Source: https://github.com/gchougland/CozyTalesRanching
 This is a modified version by MyTale (mytale.es). The changes are listed below.
 
 CozyTalesRanching, de Hexvane (Cozy Tales: Ranching), CC BY 4.0.
-Version modificada por MyTale (mytale.es). Cambios respecto del original 0.6.4:
+Version modificada por MyTale (mytale.es). Cambios respecto del original 0.7.0:
+
+0.7.0-1
+- Base nueva: Cozy Tales Ranching 0.7.0 del autor (Hytale 0.8). Conserva todos los cambios de MyTale de abajo.
+- Siguen fuera las metricas HStats y tampoco se incluye el script del autor para subir versiones a CurseForge.
+
+Cambios hechos sobre la 0.6.4, vigentes tambien en esta version:
 
 0.6.4-4
 - CareWorld. La linea de cada comida en el comedero solo sale con DebugLogging activado (eran cientos al dia,

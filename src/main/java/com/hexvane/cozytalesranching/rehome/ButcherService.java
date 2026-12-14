@@ -31,7 +31,7 @@ import com.hypixel.hytale.server.core.universe.world.ParticleUtil;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.accessor.SectionReader;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -119,7 +119,7 @@ final class ButcherService {
         AnimalRecord record = pick.record();
         Message animal = RehomeAnimals.displayName(record);
         Verdict v = RehomeRules.checkButcher(pid, record.ownerId, record.baby, true);
-        NPCEntity npc = store.getComponent(pick.ref(), NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(pick.ref(), NPCComponent.getComponentType());
         if (v != Verdict.OK || npc == null || npc.getRole() == null || npc.getRoleName() == null
             || !CompatGuard.isManageable(pick.ref(), store, npc.getRoleName())) {
             player.sendMessage(Message.translation("cozyranch_rehome.butcher.refused").param("animal", animal));

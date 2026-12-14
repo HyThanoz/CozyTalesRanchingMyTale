@@ -93,7 +93,7 @@ public final class PredatorAdminCommands {
                 String at = "-";
                 String role = "-";
                 if (animal != null && animal.isValid()) {
-                    com.hypixel.hytale.server.npc.entities.NPCEntity npc = store.getComponent(animal, com.hypixel.hytale.server.npc.entities.NPCEntity.getComponentType());
+                    com.hypixel.hytale.server.npc.components.NPCComponent npc = store.getComponent(animal, com.hypixel.hytale.server.npc.components.NPCComponent.getComponentType());
                     if (npc != null && npc.getRoleName() != null) role = npc.getRoleName();
                     StateSupport s = store.getComponent(animal, StateSupport.getComponentType());
                     if (s != null) state = s.getStateName();

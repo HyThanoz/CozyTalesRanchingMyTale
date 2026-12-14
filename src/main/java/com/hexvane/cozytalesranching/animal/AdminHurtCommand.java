@@ -20,7 +20,7 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.core.util.TargetUtil;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.List;
 import java.util.Locale;
 import java.util.logging.Logger;
@@ -60,7 +60,7 @@ final class AdminHurtCommand extends AbstractPlayerCommand {
         int hit = 0, survived = 0;
         for (Ref<EntityStore> e : List.copyOf(TargetUtil.getAllEntitiesInSphere(p, radius, store))) {
             if (markerType == null || store.getComponent(e, markerType) == null) continue;
-            NPCEntity npc = store.getComponent(e, NPCEntity.getComponentType());
+            NPCComponent npc = store.getComponent(e, NPCComponent.getComponentType());
             UUIDComponent id = store.getComponent(e, UUIDComponent.getComponentType());
             if (npc == null || id == null) continue;
             Damage.Source source = switch (by) {
@@ -95,7 +95,7 @@ final class AdminHurtCommand extends AbstractPlayerCommand {
         Ref<EntityStore> best = null;
         double bestD = Double.MAX_VALUE;
         for (Ref<EntityStore> o : TargetUtil.getAllEntitiesInSphere(at.getPosition(), 16.0, store)) {
-            if (store.getComponent(o, NPCEntity.getComponentType()) == null || store.getComponent(o, markerType) != null) continue;
+            if (store.getComponent(o, NPCComponent.getComponentType()) == null || store.getComponent(o, markerType) != null) continue;
             TransformComponent t = store.getComponent(o, TransformComponent.getComponentType());
             if (t == null) continue;
             double d = t.getPosition().distanceSquared(at.getPosition());
