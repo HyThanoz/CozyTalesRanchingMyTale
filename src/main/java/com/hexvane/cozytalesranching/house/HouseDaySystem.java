@@ -58,6 +58,14 @@ final class HouseDaySystem extends TickingSystem<EntityStore> {
      * dawn caused lag spikes (NPCPlugin.spawnEntity); the rest come out on the next passes.
      */
     private static final int MAX_OUT_PER_PASS = 10;
+    /**
+     * MyTale: by day, residents of a house with no player within ResidentsOutRadius of the door stay inside, where
+     * they have no entity and cost the server no AI. Out residents go back in after ResidentsInAfterSeconds with nobody
+     * within the radius plus this margin, so a player standing at the edge does not send them in and out.
+     */
+    private static final double STAY_OUT_MARGIN = 16.0;
+    /** MyTale: since when each house has had no player near its door. */
+    private static final Map<UUID, Long> NOBODY_NEAR_SINCE = new ConcurrentHashMap<>();
 
     private final PersistentHouseRegistry houses;
     private final Map<String, Float> elapsed = new ConcurrentHashMap<>();
@@ -106,6 +114,7 @@ final class HouseDaySystem extends TickingSystem<EntityStore> {
         long now = System.currentTimeMillis();
         // local to this pass: the system serves several worlds, each on its own thread
         int[] outBudget = {MAX_OUT_PER_PASS};
+        List<Vector3d> players = phase == Phase.DAY && RanchConfig.get().residentsOutRadius() > 0 ? playerPositions(world, store) : List.of();
         for (HouseRecord house : houses.inWorld(world.getName())) {
             try {
                 if (!HouseBlocks.isLoaded(world, house.doorX, house.doorZ) || !HouseBlocks.isLoaded(world, house.x, house.z)) continue;
@@ -113,8 +122,11 @@ final class HouseDaySystem extends TickingSystem<EntityStore> {
                     HousePlacement.houseBroken(world, store, house, null);
                     continue;
                 }
-                if (phase == Phase.DAY) day(world, store, house, cycleDay, outBudget);
-                else night(world, store, house, cycleDay, now);
+                if (phase == Phase.DAY) day(world, store, house, cycleDay, outBudget, players, now);
+                else {
+                    NOBODY_NEAR_SINCE.remove(house.houseId);
+                    night(world, store, house, cycleDay, now);
+                }
             } catch (RuntimeException e) {
                 LOG.log(Level.WARNING, "House pass failed for " + house.houseId, e);
             }
@@ -133,7 +145,7 @@ final class HouseDaySystem extends TickingSystem<EntityStore> {
     }
 
     private void day(@Nonnull World world, @Nonnull Store<EntityStore> store, @Nonnull HouseRecord house, long cycleDay,
-            @Nonnull int[] outBudget) {
+            @Nonnull int[] outBudget, @Nonnull List<Vector3d> players, long now) {
         boolean forcedMorning = FORCED_MORNING.remove(house.houseId);
         if (forcedMorning || HouseRules.morningDue(house.lastMorningDay, cycleDay)) {
             HouseDayHooks.fireMorning(world, house, Ranch.animals().inHouse(house.houseId));
@@ -144,11 +156,20 @@ final class HouseDaySystem extends TickingSystem<EntityStore> {
         double range = RanchConfig.get().homeRangeRadius();
         // with no player near the door is paused: residents stay inside and come out when one comes back
         boolean doorTicking = RanchChunks.isTicking(world, house.doorX, house.doorY, house.doorZ);
+        // MyTale: with no player near the door, residents stay in (or walk back in) to save the server their AI
+        int outRadius = RanchConfig.get().residentsOutRadius();
+        boolean mayComeOut = outRadius <= 0 || anyWithin(players, house, outRadius);
+        boolean goIn = false;
+        if (outRadius > 0) {
+            if (anyWithin(players, house, outRadius + STAY_OUT_MARGIN)) NOBODY_NEAR_SINCE.remove(house.houseId);
+            else goIn = now - NOBODY_NEAR_SINCE.computeIfAbsent(house.houseId, k -> now) >= RanchConfig.get().residentsInAfterSeconds() * 1000L;
+        } else {
+            NOBODY_NEAR_SINCE.remove(house.houseId);
+        }
         for (AnimalRecord r : Ranch.animals().inHouse(house.houseId)) {
-            WALKING_SINCE.remove(r.animalId);
             if (r.state == AnimalRecord.State.STORED) {
-                if (!doorTicking) continue;
-                long now = System.currentTimeMillis();
+                WALKING_SINCE.remove(r.animalId);
+                if (!doorTicking || !mayComeOut) continue;
                 if (now < OUT_RETRY_AT.getOrDefault(r.animalId, 0L)) continue;
                 if (outBudget[0] <= 0) continue; // budget used up: comes out on a later pass
                 outBudget[0]--;
@@ -160,11 +181,42 @@ final class HouseDaySystem extends TickingSystem<EntityStore> {
                 }
                 continue;
             }
-            if (r.state != AnimalRecord.State.ACTIVE || r.following) continue;
+            if (r.state != AnimalRecord.State.ACTIVE || r.following) {
+                WALKING_SINCE.remove(r.animalId);
+                continue;
+            }
+            if (goIn) {
+                goingHome(world, store, house, r, now);
+                continue;
+            }
+            WALKING_SINCE.remove(r.animalId);
             Ref<EntityStore> ref = HouseResidents.live(world, r);
             if (ref == null) continue;
             keepInRange(store, ref, house, r, range);
         }
+    }
+
+    /** MyTale: positions of the world's players, once per pass. */
+    @Nonnull
+    private static List<Vector3d> playerPositions(@Nonnull World world, @Nonnull Store<EntityStore> store) {
+        List<Vector3d> out = new java.util.ArrayList<>();
+        for (com.hypixel.hytale.server.core.universe.PlayerRef pr : world.getPlayerRefs()) {
+            Ref<EntityStore> ref = pr.getReference();
+            if (ref == null || !ref.isValid()) continue;
+            TransformComponent t = store.getComponent(ref, TransformComponent.getComponentType());
+            if (t != null) out.add(new Vector3d(t.getPosition()));
+        }
+        return out;
+    }
+
+    /** MyTale: whether any player stands within {@code radius} blocks of the house door. */
+    private static boolean anyWithin(@Nonnull List<Vector3d> players, @Nonnull HouseRecord house, double radius) {
+        double r2 = radius * radius;
+        for (Vector3d p : players) {
+            double dx = p.x - house.doorX, dy = p.y - house.doorY, dz = p.z - house.doorZ;
+            if (dx * dx + dy * dy + dz * dz <= r2) return true;
+        }
+        return false;
     }
 
     /** Idle wanders around the door; a resident beyond the home range walks back, then idles again halfway in. Stay is the player's order and is left alone. */
@@ -255,6 +307,11 @@ final class HouseDaySystem extends TickingSystem<EntityStore> {
     private static double horizontal(@Nonnull Vector3d p, @Nonnull HouseRecord house) {
         double dx = p.x - house.doorX, dz = p.z - house.doorZ;
         return Math.sqrt(dx * dx + dz * dz);
+    }
+
+    /** MyTale: drops the no-player timer of a house that is gone. */
+    static void forgetHouse(@Nullable UUID houseId) {
+        if (houseId != null) NOBODY_NEAR_SINCE.remove(houseId);
     }
 
     static void forget(@Nullable UUID animalId) {

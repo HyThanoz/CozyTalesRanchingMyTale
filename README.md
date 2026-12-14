@@ -73,6 +73,8 @@ Settings live in `RanchConfig.json` in the mod's data folder (written on first s
 | `ShowNameplates` | true | Names above animals' heads |
 | `ClaimsIntegration` | true | Houses follow QuestLines Claims permissions |
 | `HomeRangeRadius`, `TroughRange`, `HabitatScanRadius` | 10, 8, 12 | How far animals roam, troughs reach and houses look |
+| `ResidentsOutRadius` | 96 | By day, residents come out only with a player this close to the door; 0 lets them out whenever the door is loaded (MyTale build) |
+| `ResidentsInAfterSeconds` | 120 | Residents walk back in after this long with no player within `ResidentsOutRadius` + 16 (MyTale build) |
 
 Permission nodes start with `cozyranch.` (for example `cozyranch.tame`, `cozyranch.house.place`, `cozyranch.breed`, `cozyranch.butcher`, `cozyranch.transfer`). Player nodes are granted to Adventurers by default; admin nodes (`cozyranch.admin.*`) to nobody. Permission plugins such as LuckPerms can override them.
 

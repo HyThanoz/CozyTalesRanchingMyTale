@@ -190,6 +190,7 @@ final class HousePlacement {
             RanchEvents.fire(new AnimalHouseAssignedEvent(r.view(), house.houseId, null));
         }
         Ranch.houses().remove(house.houseId);
+        HouseDaySystem.forgetHouse(house.houseId);
         RanchEvents.fire(new RanchHouseRemovedEvent(house.houseId, house.ownerId, breaker, house.speciesId, house.worldName));
         LOG.info("House " + house.houseId + " removed (block gone" + (breaker != null ? ", broken by " + breaker : "") + "); " + residents.size() + " resident(s) unassigned");
         PlayerRef owner = house.ownerId != null ? Universe.get().getPlayer(house.ownerId) : null;

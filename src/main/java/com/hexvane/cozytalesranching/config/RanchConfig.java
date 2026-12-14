@@ -43,6 +43,8 @@ public final class RanchConfig {
     private int recoveryDelaySeconds = 60;
     private int deathRespawnCooldownMinutes = 30;
     private int homeRangeRadius = 10;
+    private int residentsOutRadius = 96;
+    private int residentsInAfterSeconds = 120;
     private int troughRange = 8;
     private int breedingMinHearts = 3;
     private double breedingMinHappiness = 0.7;
@@ -73,6 +75,8 @@ public final class RanchConfig {
         .append(new KeyedCodec<>("RecoveryDelaySeconds", Codec.INTEGER), (c, v) -> c.recoveryDelaySeconds = v, c -> c.recoveryDelaySeconds).add()
         .append(new KeyedCodec<>("DeathRespawnCooldownMinutes", Codec.INTEGER), (c, v) -> c.deathRespawnCooldownMinutes = v, c -> c.deathRespawnCooldownMinutes).add()
         .append(new KeyedCodec<>("HomeRangeRadius", Codec.INTEGER), (c, v) -> c.homeRangeRadius = v, c -> c.homeRangeRadius).add()
+        .append(new KeyedCodec<>("ResidentsOutRadius", Codec.INTEGER), (c, v) -> c.residentsOutRadius = v, c -> c.residentsOutRadius).add()
+        .append(new KeyedCodec<>("ResidentsInAfterSeconds", Codec.INTEGER), (c, v) -> c.residentsInAfterSeconds = v, c -> c.residentsInAfterSeconds).add()
         .append(new KeyedCodec<>("TroughRange", Codec.INTEGER), (c, v) -> c.troughRange = v, c -> c.troughRange).add()
         .append(new KeyedCodec<>("BreedingMinHearts", Codec.INTEGER), (c, v) -> c.breedingMinHearts = v, c -> c.breedingMinHearts).add()
         .append(new KeyedCodec<>("BreedingMinHappiness", Codec.DOUBLE), (c, v) -> c.breedingMinHappiness = v, c -> c.breedingMinHappiness).add()
@@ -154,6 +158,10 @@ public final class RanchConfig {
     /** At least 8: the animal roles wander 6 blocks from the door, and a smaller range sends them home all day. */
     public int homeRangeRadius() { return Math.clamp(homeRangeRadius, 8, 32); }
     public int troughRange() { return Math.clamp(troughRange, 2, 16); }
+    /** MyTale: by day residents come out only with a player this close to the door (32 to 256). 0 or less turns it off. */
+    public int residentsOutRadius() { return residentsOutRadius <= 0 ? 0 : Math.clamp(residentsOutRadius, 32, 256); }
+    /** MyTale: residents walk back in after this long with no player near (at least 30). */
+    public int residentsInAfterSeconds() { return Math.max(30, residentsInAfterSeconds); }
     public int breedingMinHearts() { return Math.clamp(breedingMinHearts, 0, 5); }
     public double breedingMinHappiness() { return Math.clamp(breedingMinHappiness, 0.0, 1.0); }
     /** Owned animals show their name (or species name) above their head. */
